@@ -6,7 +6,7 @@ what: >-
 why: PEC traffic rose 3x from new policies; latency and cost follow.
 status: blocked
 next_move: Get PEC#203 reviewed; decide on option B (#204)
-owner: Raj
+owner: rajkannan-carousell
 work_compass_id: pec-perf
 cs_project_docs: [projects/trust/astra-mcp]
 updated: 2026-12-04

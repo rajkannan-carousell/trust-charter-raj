@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Trust charter bet",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "what",
+    "owner",
+    "horizon",
+    "status",
+    "updated"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 60
+    },
+    "what": {
+      "type": "string",
+      "maxLength": 240,
+      "description": "the outcome we bet on, in plain words"
+    },
+    "why": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9-]+$"
+    },
+    "horizon": {
+      "type": "string",
+      "pattern": "^[0-9]{4}(-H[12]|-Q[1-4])?$",
+      "description": "e.g. 2027, 2027-H1"
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "active",
+        "won",
+        "lost",
+        "dropped"
+      ]
+    },
+    "kpis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "target"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "target": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "current": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^https://"
+          }
+        }
+      }
+    },
+    "cs_project_docs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "updated": {
+      "type": "string",
+      "format": "date"
+    }
+  }
+}

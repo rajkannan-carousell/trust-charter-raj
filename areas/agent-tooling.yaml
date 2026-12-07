@@ -6,7 +6,7 @@ what: >-
 why: Move across 8+ bets without losing context or re-explaining.
 status: moving
 next_move: Decide OpenViking scope (or drop it) by 2026-12-18; start the Ops agent
-owner: Raj
+owner: rajkannan-carousell
 work_compass_id: memory
 updated: 2026-12-07
 workstreams:

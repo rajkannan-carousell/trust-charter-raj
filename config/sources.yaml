@@ -3,7 +3,7 @@
 local:
   github_prs: {author: "@me", org: carousell}
   cs_project_docs: {path: ~/Documents/Carousell/code/go/src/github.com/carousell/cs-project-docs, scope: projects/trust}
-  session_ledger: ledger/
+  session_activity: activity/   # every person's activity/<login>/ files
 connector:
   slack_channels:            # read new messages + threads you are in, since the last brief
     - C03E53N5NNT

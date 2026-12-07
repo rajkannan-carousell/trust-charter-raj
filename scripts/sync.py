@@ -114,7 +114,7 @@ def main():
             prs = w.get("prs", [])
             open_prs = [p for p in prs if p["review"] not in ("merged", "closed")]
             ws_id = w.get("work_compass_id") or w["id"]
-            if prs and not open_prs and not w.get("blocked_by") and w["status"] not in ("done", "dropped"):
+            if prs and not open_prs and not w.get("blocked_by") and not w.get("depends_on") and w["status"] not in ("done", "dropped"):
                 proposals.append(f"**{w['name']}**: all {len(prs)} PRs merged/closed → mark `done`?")
             if w["status"] == "blocked" and "review" in w.get("blocker", "").lower() and prs and \
                     all(p["review"] in ("approved", "merged", "closed") for p in open_prs or prs):

@@ -1,141 +1,280 @@
-generated_by: scripts/build_index.py — do not edit by hand
-read_next: areas/<area id>.yaml for full detail (PRs, threads, docs)
+generated_by: scripts/build_index.py; do not edit by hand
+generated_on: '2026-12-07'
+read_next: areas/<area id>.yaml for full detail; bets/<id>.yaml for KPIs; SCOPE.md for what lives where
+signals: on-track = all moving; at-risk = blocked <=14d, waits on a decision (>7d) or a blocked dependency, or no
+  update >14d; off-track = blocked >14d
+bets: []
+areas_without_bet:
+- agent-tooling
+- astra-cel-migration
+- astra-mcp
+- guest-accounts-whatsapp
+- identity-kyc-tfa-login
+- lodestar-copilot
+- pec-performance
+- trust-gcp-cost
+- web-fingerprint-bot-defense
 areas:
-- id: astra-cel-migration
-  name: Astra policy engine · CEL migration
-  status: blocked
-  next_move: 'Get Pradeep and Harsh to review TPE #273, #279, #280, #288'
-  workstreams:
-  - id: tpe-cel-compile-and-registry-operators
-    name: TPE · compile CEL at publish + registry operators
-    status: blocked
-    blocker: 'No reviews on TPE #273, #279, #280, #288; Harsh''s OK on TPE prod config'
-    waiting_on: Pradeep, Harsh
-    open_prs: 6
-  - id: pec-cel-default
-    name: PEC · CEL as the default evaluator
-    status: moving
-    waiting_on: Pradeep, Harsh (review on TPE#280)
 - id: guest-accounts-whatsapp
   name: Guest accounts · WhatsApp chat without signup
+  owner: rajkannan-carousell
   status: blocked
+  health:
+    signal: off-track
+    blocked: 1
+    open_decisions: 1
+    oldest_decision_days: 13
+    longest_block_days: 45
   next_move: Chase reviews on the guest PRs or decide to close them
   workstreams:
   - id: guest-guardrails-and-claim-flow
     name: Guest guardrails + account claim flow
+    owner: rajkannan-carousell
     status: blocked
+    health: red
     blocker: In review since Oct 23 with no reviewer response
     waiting_on: Reviewers, or your call to close
+    open_decisions: 1
     open_prs: 8
+    updated: '2026-11-24'
 - id: lodestar-copilot
   name: Lodestar · moderator copilot for chat fraud
+  owner: rajkannan-carousell
   status: blocked
+  health:
+    signal: off-track
+    moving: 2
+    blocked: 2
+    open_decisions: 1
+    oldest_decision_days: 13
+    longest_block_days: 39
   next_move: Fix the daily report run, merge the 4 approved Evidence Canvas PRs
   workstreams:
   - id: evidence-canvas-fixes
     name: Evidence Canvas · moderator feedback fixes
+    owner: rajkannan-carousell
     status: blocked
+    health: red
     blocker: Approved PRs not merged (needs your merge clicks)
     waiting_on: Raj
     open_prs: 7
+    updated: '2026-11-25'
   - id: moderator-journey-analytics
     name: Moderator journey analytics + daily report
+    owner: rajkannan-carousell
     status: blocked
+    health: amber
     blocker: Daily report job missing its scripts folder
     waiting_on: Raj
+    open_decisions: 1
+    updated: '2026-12-07'
   - id: llm-output-parsing
     name: LLM output parsing · accept shapes models emit
+    owner: rajkannan-carousell
     status: moving
+    health: green
     waiting_on: Raj (OK to open the PR)
+    updated: '2026-11-24'
   - id: pinot-broker-polling
     name: Chat history · poll Pinot brokers
+    owner: rajkannan-carousell
     status: moving
+    health: green
     waiting_on: Reviewers
     open_prs: 1
+    updated: '2026-11-24'
   - id: older-open-prs
     name: Older Lodestar PRs still open (Apr–Aug)
+    owner: rajkannan-carousell
     status: idle
+    health: grey
     waiting_on: Raj
     open_prs: 11
+    updated: '2026-12-07'
 - id: pec-performance
   name: Policy engine performance (PEC)
+  owner: rajkannan-carousell
   status: blocked
+  health:
+    signal: off-track
+    blocked: 1
+    longest_block_days: 25
   next_move: Get PEC#203 reviewed; decide on option B (#204)
   workstreams:
   - id: signal-planner-p4-4
     name: Signal planner · plan once, batch buckets (P4.4)
+    owner: rajkannan-carousell
     status: blocked
+    health: red
     blocker: PEC#203 waiting review; traffic question open with Dharmraj, Pradeep
     waiting_on: Reviewers; Dharmraj, Pradeep
     open_prs: 2
-- id: identity-kyc-tfa-login
-  name: Identity · KYC, two-factor login, account takeover
-  status: pending-decision
-  next_move: Reply to Raffie on the ATO trigger; back or change the gender_v2 plan
-  workstreams:
-  - id: tfa-method-and-ato-trigger
-    name: TFA · login method choice + ATO trigger
-    status: pending-decision
-    waiting_on: Raj
-    open_prs: 4
-  - id: kyc-singpass-login
-    name: KYC · Singpass verification
-    status: moving
-    waiting_on: Reviewers
-    open_prs: 4
-- id: trust-gcp-cost
-  name: Trust GCP cost reduction
-  status: pending-decision
-  next_move: Make the JWT rotation and A21/A23 calls, then promote the draft PRs
-  workstreams:
-  - id: cost-quick-wins
-    name: Quick wins · logging, lz4, cache
-    status: pending-decision
-    waiting_on: Raj (JWT rotation and A21/A23 calls)
-    open_prs: 5
-- id: web-fingerprint-bot-defense
-  name: Web fingerprint + IP intel · bot and scraping defense
-  status: pending-decision
-  next_move: Pick soft-wall phase 1 scope; tell Tung which flows the v5 ID change hits
-  workstreams:
-  - id: soft-wall-phase-2-design
-    name: Soft wall + FingerprintJS v5 · design
-    status: pending-decision
-    waiting_on: Raj (phase 1 scope); Tung (v5 POC)
-    open_prs: 3
+    updated: '2026-12-04'
 - id: agent-tooling
   name: Agent tooling · memory, charter, ops agent
+  owner: rajkannan-carousell
   status: moving
+  health:
+    signal: at-risk
+    moving: 1
+    open_decisions: 1
+    oldest_decision_days: 13
   next_move: Decide OpenViking scope (or drop it) by 2026-12-18; start the Ops agent
   workstreams:
   - id: openviking-memory-trial
     name: OpenViking · local memory trial
+    owner: rajkannan-carousell
     status: pending-decision
+    health: amber
     waiting_on: Raj
+    open_decisions: 1
+    updated: '2026-11-24'
   - id: trust-charter-memory
     name: Trust charter · structured memory for agents
+    owner: rajkannan-carousell
     status: moving
+    health: green
     waiting_on: Raj (review the seeded areas)
+    updated: '2026-12-07'
   - id: ops-agent
     name: Ops agent
+    owner: rajkannan-carousell
     status: idle
+    health: grey
     waiting_on: Raj
+    updated: '2026-12-04'
+- id: astra-cel-migration
+  name: Astra policy engine · CEL migration
+  owner: rajkannan-carousell
+  status: blocked
+  health:
+    signal: at-risk
+    moving: 1
+    blocked: 1
+    longest_block_days: 12
+  next_move: 'Get Pradeep and Harsh to review TPE #273, #279, #280, #288'
+  workstreams:
+  - id: tpe-cel-compile-and-registry-operators
+    name: TPE · compile CEL at publish + registry operators
+    owner: rajkannan-carousell
+    status: blocked
+    health: amber
+    blocker: 'No reviews on TPE #273, #279, #280, #288; Harsh''s OK on TPE prod config'
+    waiting_on: Pradeep, Harsh
+    blocks:
+    - astra-cel-migration/pec-cel-default
+    open_prs: 6
+    updated: '2026-12-07'
+  - id: pec-cel-default
+    name: PEC · CEL as the default evaluator
+    owner: rajkannan-carousell
+    status: moving
+    health: amber
+    waiting_on: Pradeep, Harsh (review on TPE#280)
+    depends_on:
+    - astra-cel-migration/tpe-cel-compile-and-registry-operators
+    updated: '2026-11-27'
 - id: astra-mcp
   name: Astra MCP · AI tools for trust policies
+  owner: rajkannan-carousell
   status: moving
+  health:
+    signal: at-risk
+    moving: 2
+    open_decisions: 1
+    oldest_decision_days: 12
   next_move: Scope the image-user link with Pradeep; get cs-proto#3285 and bifrost-client#1064 reviewed
   workstreams:
   - id: bifrost-ui-registry-operators
     name: Astra UI · registry operators in Bifrost
+    owner: rajkannan-carousell
     status: moving
+    health: green
     waiting_on: Raj (check Tung's pages); reviewers (#1064)
     open_prs: 1
+    updated: '2026-12-01'
   - id: mcp-catalog-and-dry-run-tools
     name: MCP tools · policy catalog, draft and dry-run
+    owner: rajkannan-carousell
     status: moving
+    health: amber
     waiting_on: Raj
-    open_prs: 3
+    open_decisions: 1
+    open_prs: 2
+    updated: '2026-12-07'
   - id: astra-mcp-in-dev-plugin
     name: Astra MCP · ship in the dev plugin
+    owner: rajkannan-carousell
     status: idle
+    health: grey
     waiting_on: Raj
+    updated: '2026-12-04'
+- id: identity-kyc-tfa-login
+  name: Identity · KYC, two-factor login, account takeover
+  owner: rajkannan-carousell
+  status: pending-decision
+  health:
+    signal: at-risk
+    moving: 1
+    open_decisions: 3
+    oldest_decision_days: 10
+  next_move: Reply to Raffie on the ATO trigger; back or change the gender_v2 plan
+  workstreams:
+  - id: tfa-method-and-ato-trigger
+    name: TFA · login method choice + ATO trigger
+    owner: rajkannan-carousell
+    status: pending-decision
+    health: amber
+    waiting_on: Raj
+    open_decisions: 3
+    open_prs: 4
+    updated: '2026-12-04'
+  - id: kyc-singpass-login
+    name: KYC · Singpass verification
+    owner: rajkannan-carousell
+    status: moving
+    health: green
+    waiting_on: Reviewers
+    open_prs: 4
+    updated: '2026-11-24'
+- id: trust-gcp-cost
+  name: Trust GCP cost reduction
+  owner: rajkannan-carousell
+  status: pending-decision
+  health:
+    signal: at-risk
+    open_decisions: 2
+    oldest_decision_days: 13
+  next_move: Make the JWT rotation and A21/A23 calls, then promote the draft PRs
+  workstreams:
+  - id: cost-quick-wins
+    name: Quick wins · logging, lz4, cache
+    owner: rajkannan-carousell
+    status: pending-decision
+    health: amber
+    waiting_on: Raj (JWT rotation and A21/A23 calls)
+    open_decisions: 2
+    open_prs: 5
+    updated: '2026-11-24'
+- id: web-fingerprint-bot-defense
+  name: Web fingerprint + IP intel · bot and scraping defense
+  owner: rajkannan-carousell
+  status: pending-decision
+  health:
+    signal: at-risk
+    open_decisions: 3
+    oldest_decision_days: 13
+  next_move: Pick soft-wall phase 1 scope; tell Tung which flows the v5 ID change hits
+  workstreams:
+  - id: soft-wall-phase-2-design
+    name: Soft wall + FingerprintJS v5 · design
+    owner: rajkannan-carousell
+    status: pending-decision
+    health: amber
+    waiting_on: Raj (phase 1 scope); Tung (v5 POC)
+    open_decisions: 3
+    open_prs: 3
+    updated: '2026-12-04'
+active_last_14d:
+  cs-project-docs:
+    rajkannan-carousell: '2026-12-07'

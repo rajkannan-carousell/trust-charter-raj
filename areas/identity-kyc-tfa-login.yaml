@@ -6,7 +6,7 @@ what: >-
 why: Stop account takeovers without blocking real users at login.
 status: pending-decision
 next_move: Reply to Raffie on the ATO trigger; back or change the gender_v2 plan
-owner: Raj
+owner: rajkannan-carousell
 work_compass_id: identity
 cs_project_docs: [projects/trust/tfa-login]
 updated: 2026-12-04

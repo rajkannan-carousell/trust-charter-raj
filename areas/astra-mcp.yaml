@@ -6,7 +6,7 @@ what: >-
 why: Leads self-serve policy questions and drafts; engineers stop being the bottleneck.
 status: moving
 next_move: Scope the image-user link with Pradeep; get cs-proto#3285 and bifrost-client#1064 reviewed
-owner: Raj
+owner: rajkannan-carousell
 work_compass_id: astra-mcp
 cs_project_docs: [projects/trust/astra-mcp]
 updated: 2026-12-07
@@ -27,7 +27,7 @@ workstreams:
     repos: [cs-mcp, TrustPolicyEngine, BifrostGateway, BifrostAuth, bifrost-client, cs-proto]
     prs:
       - {ref: "cs-proto#3285", title: "Tag personal data in 4 replies before opening them to MCP", review: waiting, url: "https://github.com/carousell/cs-proto/pull/3285"}
-      - {ref: "TrustPolicyEngine#287", title: "Refuse notes over 255 characters with a clear error", review: draft, url: "https://github.com/carousell/TrustPolicyEngine/pull/287"}
+      - {ref: "TrustPolicyEngine#287", title: "Refuse notes over 255 characters with a clear error", review: closed, closed_on: 2026-12-07, url: "https://github.com/carousell/TrustPolicyEngine/pull/287"}
       - {ref: "bifrost-client#1067", title: "Leads see assistant drafts in Astra and continue one (WS-29)", review: draft, url: "https://github.com/carousell/bifrost-client/pull/1067"}
       - {ref: "cs-mcp#118", title: "Assistant saves a validated policy as a draft (WS-27)", review: merged, closed_on: 2026-11-26, url: "https://github.com/carousell/cs-mcp/pull/118"}
       - {ref: "TrustPolicyEngine#275", title: "Agents save a policy draft in one transaction (WS-24)", review: merged, testing: prod, closed_on: 2026-11-26, url: "https://github.com/carousell/TrustPolicyEngine/pull/275"}

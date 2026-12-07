@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hourly scan of local sources (no LLM): GitHub PRs, cs-project-docs Trust commits, session ledger.
+"""Hourly scan of local sources (no LLM): GitHub PRs, cs-project-docs Trust commits, session activity (all people).
 
 Appends new items to out/queue.yaml for /capture at the morning brief; dedupes by key via out/scan_state.json.
 Slack, Gemini notes and artifacts need MCP connectors, so the brief reads those in-session (config/sources.yaml).
@@ -69,10 +69,10 @@ def scan_docs(since):
 
 def scan_ledger(since):
     items = []
-    for p in sorted((ROOT / "ledger").glob("*.yaml")):
+    for p in sorted((ROOT / "activity").glob("*/*.yaml")):
         for e in yaml.safe_load(p.read_text()) or []:
             if e.get("at", "") >= since[:16]:
-                items.append({"key": f"session:{e['session']}", "source": "session", **e})
+                items.append({"key": f"session:{e['session']}", "source": "session", "who": p.parent.name, **e})
     return items
 
 

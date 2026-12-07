@@ -6,7 +6,7 @@ what: >-
 why: Lower cloud cost with no change for users.
 status: pending-decision
 next_move: Make the JWT rotation and A21/A23 calls, then promote the draft PRs
-owner: Raj
+owner: rajkannan-carousell
 work_compass_id: cost
 cs_project_docs: [projects/trust/trust-gcp-cost-map]
 updated: 2026-11-24

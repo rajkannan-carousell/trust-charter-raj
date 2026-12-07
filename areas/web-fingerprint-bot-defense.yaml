@@ -6,7 +6,7 @@ what: >-
 why: Reduce scraping and bot abuse on web without hurting real visitors.
 status: pending-decision
 next_move: Pick soft-wall phase 1 scope; tell Tung which flows the v5 ID change hits
-owner: Raj
+owner: rajkannan-carousell
 work_compass_id: web-fp
 updated: 2026-12-04
 workstreams:

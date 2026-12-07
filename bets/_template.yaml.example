@@ -1,0 +1,12 @@
+# Copy to bets/<id>.yaml once the bet is agreed (e.g. after the 2027 planning offsite). Don't invent bets.
+id: trusted-web-sessions
+name: Trusted web sessions
+what: One line on the outcome we bet on.
+why: One line on why it matters.
+owner: rajkannan-carousell
+horizon: 2027-H1
+status: proposed          # proposed | active | won | lost | dropped
+kpis:
+  - {name: Web share of logged-in sessions, target: "45%", current: "", as_of: 2026-12-07}
+cs_project_docs: [projects/trust/<project>]
+updated: 2026-12-07

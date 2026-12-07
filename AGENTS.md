@@ -1,9 +1,9 @@
 # Agent rules for trust-charter-raj
 
-Private, structured memory of Raj's Trust work. Read it instead of guessing status from prose.
+Structured map of Trust bets and work (SCOPE.md says what lives here vs cs-project-docs). Read it instead of guessing status from prose.
 
 ## Read order (cheapest first)
-1. `INDEX.yaml` (generated): every area and workstream with status, blocker, who it waits on.
+1. `INDEX.yaml` (generated): bets, areas, workstreams with status, health signal, owner, dependencies, who is active.
 2. `areas/<id>.yaml`: full detail for one area (what it is, PRs, Slack threads, docs).
 3. Project docs (PRDs, decisions, research): `cs-project-docs/<path in cs_project_docs>`.
 
@@ -19,6 +19,6 @@ Private, structured memory of Raj's Trust work. Read it instead of guessing stat
 ## Write rules
 - Change only what you verified (PR state from GitHub, decisions from a linked thread or note). Never invent names.
 - `name` says what it is in plain words; `what` explains it in one or two lines.
-- Keep fields short (schema limits). Current truth only; history goes to `ledger/`.
-- Propose edits to Raj before writing. After editing run `python3 scripts/build_index.py`; commit only if it passes.
-- Personal repo: no secrets, tokens or user personal data.
+- Keep fields short (schema limits). Current truth only; history is git log and `activity/`.
+- Propose edits to the area owner before writing. After editing run `python3 scripts/build_index.py`; commit only if it passes.
+- No secrets, tokens, DMs or user personal data. Before overlapping work, check `active_last_14d` and `depends_on`.

@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""SessionEnd hook: append one ledger line (session, repo, branch, PRs opened) to ledger/YYYY-MM.yaml. No LLM."""
+"""SessionEnd hook: append one line (repo, branch, PRs opened/touched) to activity/<me>/YYYY-MM.yaml. No LLM.
+
+One file per person and month, so teammates never edit the same file.
+"""
 import datetime as dt
 import json
 import pathlib
@@ -7,8 +10,11 @@ import re
 import subprocess
 import sys
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from charter import ROOT, me, repo_name  # noqa: E402
+
 PR_URL = re.compile(r"https://github\.com/[\w.-]+/([\w.-]+)/pull/(\d+)")
+PR_ARG = re.compile(r"gh pr (?:review|diff|view|checkout)\s+(\d+|https://\S+)(?:.*?(?:-R|--repo)\s+[\w.-]+/([\w.-]+))?")
 
 
 def git(cwd, *args):
@@ -18,13 +24,13 @@ def git(cwd, *args):
         return ""
 
 
-def prs_opened(transcript):
-    """PR URLs printed by tool calls whose command ran `gh pr create`."""
-    create_ids, found = set(), []
+def scan_transcript(transcript, repo):
+    """PRs this session opened (`gh pr create` output) and touched (`gh pr review|diff|view|checkout`: reviews and status checks)."""
+    create_ids, opened, reviewed = set(), [], []
     try:
         lines = pathlib.Path(transcript).read_text(errors="ignore").splitlines()
     except Exception:
-        return []
+        return [], []
     for line in lines:
         try:
             msg = json.loads(line).get("message") or {}
@@ -34,14 +40,20 @@ def prs_opened(transcript):
         if not isinstance(content, list):
             continue
         for c in content:
-            if c.get("type") == "tool_use" and "gh pr create" in json.dumps(c.get("input", {})):
-                create_ids.add(c.get("id"))
+            if c.get("type") == "tool_use":
+                cmd = json.dumps(c.get("input", {}))
+                if "gh pr create" in cmd:
+                    create_ids.add(c.get("id"))
+                for arg, rrepo in PR_ARG.findall(cmd):
+                    m = PR_URL.search(arg)
+                    ref = f"{m[1]}#{m[2]}" if m else f"{rrepo or repo}#{arg}"
+                    if ref not in reviewed:
+                        reviewed.append(ref)
             elif c.get("type") == "tool_result" and c.get("tool_use_id") in create_ids:
-                for repo, num in PR_URL.findall(json.dumps(c.get("content", ""))):
-                    ref = f"{repo}#{num}"
-                    if ref not in found:
-                        found.append(ref)
-    return found
+                for r, num in PR_URL.findall(json.dumps(c.get("content", ""))):
+                    if f"{r}#{num}" not in opened:
+                        opened.append(f"{r}#{num}")
+    return opened, [r for r in reviewed if r not in opened]
 
 
 def main():
@@ -49,19 +61,20 @@ def main():
     cwd = data.get("cwd") or "."
     if "kubera" in cwd.lower():  # personal projects stay out of the charter
         return
-    url = git(cwd, "remote", "get-url", "origin")
-    repo = url.rstrip("/").removesuffix(".git").rsplit("/", 1)[-1].rsplit(":", 1)[-1] or pathlib.Path(cwd).name
+    repo = repo_name(cwd)
+    opened, reviewed = scan_transcript(data.get("transcript_path", ""), repo)
     entry = {
         "at": dt.datetime.now().isoformat(timespec="minutes"),
         "session": data.get("session_id", ""),
         "repo": repo,
-        "cwd": cwd,
         "branch": git(cwd, "branch", "--show-current"),
-        "prs_opened": prs_opened(data.get("transcript_path", "")),
+        "prs_opened": opened,
+        "prs_touched": reviewed,
         "reason": data.get("reason", ""),
     }
-    ledger = ROOT / "ledger" / f"{dt.date.today():%Y-%m}.yaml"
-    with ledger.open("a") as f:
+    folder = ROOT / "activity" / me()
+    folder.mkdir(parents=True, exist_ok=True)
+    with (folder / f"{dt.date.today():%Y-%m}.yaml").open("a") as f:
         f.write("- " + json.dumps(entry, ensure_ascii=False) + "\n")
 
 
@@ -69,4 +82,4 @@ if __name__ == "__main__":
     try:
         main()
     except Exception as e:  # a hook must never block a session
-        print(f"trust-charter-raj end hook skipped: {e}", file=sys.stderr)
+        print(f"trust-charter end hook skipped: {e}", file=sys.stderr)

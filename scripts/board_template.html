@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trust Charter Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a newspaper graphics desk for an EM: finding first, then the evidence.
+   IDEA: a transit line-status board: every area is a line, every workstream a stop.
+   PICTURE: the status board itself, signal chips + reason, expandable to stops.
+   COLOUR and TYPE: transit green ground, white, lime-white, coral for trouble; Inter Tight + Inter.
+   LAYOUT: finding across the top band, ruled figure row, board, then dependencies and who-is-where. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1513);--ink:light-dark(#14201d,#e8efec);--mute:light-dark(#5b6b66,#9aaba5);
+--rule:light-dark(#dfe6e3,#25302c);--band:light-dark(#00463c,#00362e);--bandink:#ffffff;--lime:#e6f5c8;
+--good:light-dark(#1d7a4f,#5fd39a);--warn:light-dark(#a35a00,#f2b260);--bad:light-dark(#c8382a,#ff7f6e);--grey:light-dark(#8a9692,#6f7b77);
+--card:light-dark(#f6f9f8,#151d1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--band);color:var(--bandink)}
+header .kick{color:var(--lime);font-weight:600;font-size:14px;margin-bottom:10px}
+header h1{font-size:clamp(28px,4.2vw,46px);max-width:24ch}
+header p{margin:12px 0 0;max-width:68ch;color:#d5e7e1}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-top:28px;border-top:1px solid #2e6a5f}
+.fig1{padding:14px 12px 0 0}.fig1 b{display:block;font:700 clamp(26px,3.2vw,36px)/1 "Inter Tight",sans-serif}
+.fig1 span{font-size:13px;color:#cfe3dc}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+h2{font-size:26px}.sub{color:var(--mute);font-size:14px;margin:4px 0 0}
+select{font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)}
+select:focus-visible,summary:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.group{margin:22px 0 6px;font-size:13px;font-weight:600;color:var(--mute)}
+details.line{border-top:1px solid var(--rule)}details.line:last-of-type{border-bottom:1px solid var(--rule)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 4px;min-height:56px}
+summary::-webkit-details-marker{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;white-space:nowrap}
+.chip i{width:12px;height:12px;border-radius:50%;background:currentColor;flex:none}
+.s-on-track{color:var(--good)}.s-at-risk{color:var(--warn)}.s-off-track{color:var(--bad)}.s-done{color:var(--grey)}
+.h-green{color:var(--good)}.h-amber{color:var(--warn)}.h-red{color:var(--bad)}.h-grey,.h-done{color:var(--grey)}
+.nm{font-weight:600}.why{display:block;color:var(--mute);font-size:14px}
+.own{color:var(--mute);font-size:13px;white-space:nowrap}
+.stops{margin:0 0 16px;padding:4px 0 4px 18px;border-left:3px solid var(--rule);margin-left:10px}
+.stop{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;padding:8px 0}
+.stop .dot{width:12px;height:12px;border-radius:50%;background:currentColor;margin-top:6px}
+.stop small{display:block;color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:99px;background:var(--card);border:1px solid var(--rule);margin:4px 6px 0 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(24px,4vw,56px)}
+.dep{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--rule)}
+.dep .arrow{color:var(--mute);font-size:13px;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font-size:13px;color:var(--mute);font-weight:600}
+th,td{padding:10px 8px 10px 0;border-top:1px solid var(--rule);vertical-align:top}td.d{white-space:nowrap;text-align:right}
+.empty{color:var(--mute);padding:12px 0}
+footer{color:var(--mute);font-size:13px}
+@media(max-width:600px){summary{grid-template-columns:1fr;gap:4px}.own{white-space:normal}.dep{grid-template-columns:1fr}.dep .arrow{padding-left:4px}}
+@media(prefers-reduced-motion:no-preference){details[open] .stops{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(-4px)}}}
+</style></head><body>
+<header class="band"><div class="wrap">
+  <div class="kick">Trust charter · generated <span id="gen"></span></div>
+  <h1 id="finding">Loading the board…</h1>
+  <p id="lede"></p>
+  <div class="figs" id="figs"></div>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+  <div class="bar"><div><h2>Line status</h2><p class="sub">Each area is a line; open one to see its workstreams. Worst first.</p></div>
+  <label><span class="sub" style="display:block">Owner</span><select id="owner"><option value="">Everyone</option></select></label></div>
+  <div id="board"></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div><h2>Waiting on other work</h2><p class="sub">Workstreams that cannot finish until another one does.</p><div id="deps"></div></div>
+  <div><h2>Who is active where</h2><p class="sub">Claude Code sessions in the last 14 days, from each person's activity log.</p><div id="active"></div></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap"><footer>
+  <p><b>How signals are computed</b>: <span id="sig"></span> Nobody sets a signal by hand: they come from status, dates and dependencies in the charter files, so they compare fairly across people.</p>
+  <p>Source: trust-charter-raj <code>INDEX.yaml</code>. Status and decisions live in the charter; the reasoning behind decisions, research and specs live in cs-project-docs.</p>
+</footer></div></section>
+</main>
+<script>
+{
+const IDX = /*DATA*/null;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LABEL = {"on-track":"Good service","at-risk":"Delays","off-track":"Suspended","done":"Finished"};
+const HL = {green:"Moving",amber:"Waiting",red:"Blocked >14d",grey:"Not started",done:"Done"};
+const RANK = {"off-track":0,"at-risk":1,"on-track":2,"done":3};
+const ws = {}; IDX.areas.forEach(a => a.workstreams.forEach(w => ws[a.id+"/"+w.id] = {...w, area:a}));
+const people = [...new Set(IDX.areas.flatMap(a => [a.owner, ...a.workstreams.map(w => w.owner)]))].sort();
+const sel = document.getElementById("owner");
+sel.innerHTML += people.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
+try { sel.value = localStorage.getItem("charter-owner") || ""; } catch (e) {}
+
+function reason(a) {
+  const h = a.health, bits = [];
+  if (h.longest_block_days) bits.push(`blocked ${h.longest_block_days} days`);
+  if (h.open_decisions) bits.push(`${h.open_decisions} open decision${h.open_decisions > 1 ? "s" : ""}${h.oldest_decision_days ? `, oldest ${h.oldest_decision_days} days` : ""}`);
+  if (h.stale) bits.push(`${h.stale} with no update in 14 days`);
+  const dep = a.workstreams.find(w => (w.depends_on || []).length && w.health === "amber");
+  if (dep) bits.push("waits on other work");
+  return bits.join(" · ") || (a.next_move ? "Next: " + a.next_move : "All moving");
+}
+function stop(w) {
+  const extra = w.blocker ? "Blocker: " + w.blocker : w.waiting_on ? "Waiting on " + w.waiting_on : "";
+  const tags = [
+    w.open_prs ? `${w.open_prs} open PR${w.open_prs > 1 ? "s" : ""}` : "",
+    w.open_decisions ? `${w.open_decisions} decision${w.open_decisions > 1 ? "s" : ""}` : "",
+    ...(w.depends_on || []).map(d => "depends on " + (ws[d]?.name || d)),
+    ...(w.blocks || []).map(d => "holds up " + (ws[d]?.name || d)),
+    "owner " + w.owner, "updated " + w.updated,
+  ].filter(Boolean);
+  return `<div class="stop h-${esc(w.health)}"><span class="dot" title="${esc(HL[w.health])}"></span><div>
+    <span class="nm" style="color:var(--ink)">${esc(w.name)}</span> <span class="tag">${esc(HL[w.health])}</span>
+    ${extra ? `<small>${esc(extra)}</small>` : ""}<div>${tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div></div></div>`;
+}
+function line(a) {
+  const s = a.health.signal;
+  return `<details class="line"><summary><span class="chip s-${esc(s)}"><i></i>${esc(LABEL[s])}</span>
+    <span><span class="nm">${esc(a.name)}</span><span class="why">${esc(reason(a))}</span></span>
+    <span class="own">${esc(a.owner)} · ${a.workstreams.length} workstream${a.workstreams.length > 1 ? "s" : ""}</span></summary>
+    <div class="stops">${a.workstreams.map(stop).join("")}</div></details>`;
+}
+function render() {
+  const who = sel.value;
+  const areas = IDX.areas.filter(a => !who || a.owner === who || a.workstreams.some(w => w.owner === who))
+    .sort((x, y) => RANK[x.health.signal] - RANK[y.health.signal]);
+  const n = k => areas.filter(a => a.health.signal === k).length;
+  const decs = areas.reduce((t, a) => t + (a.health.open_decisions || 0), 0);
+  const worst = areas.filter(a => a.health.longest_block_days).sort((x, y) => y.health.longest_block_days - x.health.longest_block_days)[0];
+  document.getElementById("finding").textContent = areas.length
+    ? `${n("off-track")} of ${areas.length} areas are suspended and ${n("at-risk")} have delays`
+    : "No areas for this owner";
+  document.getElementById("lede").textContent = worst
+    ? `Longest block: ${worst.name}, ${worst.health.longest_block_days} days. ${decs} decisions are open across these areas.`
+    : `${decs} decisions are open across these areas.`;
+  const figs = [[n("on-track"), "good service"], [n("at-risk"), "delays"], [n("off-track"), "suspended"], [decs, "open decisions"],
+    [Math.max(0, ...areas.map(a => a.health.oldest_decision_days || 0)), "days, oldest open decision"]];
+  document.getElementById("figs").innerHTML = figs.map(([v, l]) => `<div class="fig1"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+  const groups = [...IDX.bets.map(b => ({title: `${b.name} · ${b.horizon} · ${LABEL[b.health.signal] || ""}`, ids: b.areas})),
+    {title: IDX.bets.length ? "Not linked to a bet" : "No bets recorded yet: add bets/<id>.yaml after the 2027 planning; areas show here until then", ids: IDX.areas_without_bet}];
+  document.getElementById("board").innerHTML = groups.map(g => {
+    const rows = areas.filter(a => g.ids.includes(a.id));
+    return rows.length ? `<div class="group">${esc(g.title)}</div>${rows.map(line).join("")}` : "";
+  }).join("") || `<p class="empty">Nothing owned by ${esc(who)} yet.</p>`;
+  const deps = Object.entries(ws).flatMap(([k, w]) => (w.depends_on || []).map(d => [w, ws[d]]))
+    .filter(([w, d]) => !who || w.owner === who || d?.owner === who);
+  document.getElementById("deps").innerHTML = deps.length ? deps.map(([w, d]) =>
+    `<div class="dep"><span class="h-${esc(w.health)}"><span class="nm" style="color:var(--ink)">${esc(w.name)}</span><span class="why">${esc(w.area.name)} · ${esc(w.owner)}</span></span>
+     <span class="arrow">waits on →</span>
+     <span class="h-${esc(d?.health)}"><span class="nm" style="color:var(--ink)">${esc(d?.name)}</span><span class="why">${esc(HL[d?.health] || "")}${d?.blocker ? " · " + esc(d.blocker) : ""}</span></span></div>`).join("")
+    : `<p class="empty">No cross-workstream dependencies recorded.</p>`;
+  const act = Object.entries(IDX.active_last_14d || {}).flatMap(([repo, m]) => Object.entries(m).map(([p, d]) => [repo, p, d]))
+    .filter(r => !who || r[1] === who).sort((x, y) => y[2].localeCompare(x[2]));
+  document.getElementById("active").innerHTML = act.length
+    ? `<table><thead><tr><th>Repo</th><th>Person</th><th style="text-align:right">Last session</th></tr></thead><tbody>${act.map(r =>
+      `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="d">${esc(r[2])}</td></tr>`).join("")}</tbody></table>`
+    : `<p class="empty">No sessions logged yet. Each session end adds one line per person.</p>`;
+}
+document.getElementById("gen").textContent = IDX.generated_on;
+document.getElementById("sig").textContent = IDX.signals + ".";
+sel.addEventListener("change", () => { try { localStorage.setItem("charter-owner", sel.value); } catch (e) {} render(); });
+render();
+}
+</script></body></html>

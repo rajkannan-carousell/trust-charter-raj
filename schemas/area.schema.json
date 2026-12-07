@@ -8,6 +8,7 @@
     "name",
     "what",
     "status",
+    "owner",
     "updated",
     "workstreams"
   ],
@@ -37,7 +38,9 @@
       "maxLength": 160
     },
     "owner": {
-      "type": "string"
+      "type": "string",
+      "pattern": "^[A-Za-z0-9-]+$",
+      "description": "GitHub login of the accountable person; must be in people.yaml"
     },
     "work_compass_id": {
       "type": "string"
@@ -57,6 +60,19 @@
       "items": {
         "$ref": "#/$defs/workstream"
       }
+    },
+    "bet": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "id of the bet in bets/ this area serves"
+    },
+    "contributors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9-]+$"
+      },
+      "description": "GitHub logins also working here"
     }
   },
   "$defs": {
@@ -184,7 +200,8 @@
           "type": "array",
           "items": {
             "type": "string"
-          }
+          },
+          "description": "people or teams it waits on (names); use depends_on for other workstreams"
         },
         "waiting_on": {
           "type": "string",
@@ -241,6 +258,26 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/decision"
+          }
+        },
+        "owner": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9-]+$",
+          "description": "defaults to the area owner"
+        },
+        "depends_on": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"
+          },
+          "description": "area-id/workstream-id this cannot finish without"
+        },
+        "jira": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9]+-[0-9]+$"
           }
         }
       },
@@ -308,7 +345,7 @@
         "why": {
           "type": "string",
           "maxLength": 200,
-          "description": "why it waits on Raj / what it unblocks"
+          "description": "why it waits / what it unblocks"
         },
         "options": {
           "type": "array",
@@ -344,6 +381,11 @@
         "source": {
           "type": "string",
           "pattern": "^https://"
+        },
+        "decided_by": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "who made the call (login or name)"
         }
       }
     }

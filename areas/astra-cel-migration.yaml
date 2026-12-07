@@ -6,7 +6,7 @@ what: >-
 why: One evaluator, policies checked at save time instead of failing at runtime.
 status: blocked
 next_move: "Get Pradeep and Harsh to review TPE #273, #279, #280, #288"
-owner: Raj
+owner: rajkannan-carousell
 work_compass_id: astra-cel
 cs_project_docs: [projects/trust/astra-rule-engine, projects/trust/astra-mcp]
 updated: 2026-12-07
@@ -50,7 +50,7 @@ workstreams:
     now: "TPE#280 makes CEL the default on PEC + PEE at publish; PEE#232 (profile events reach CEL) merged"
     next: "Remove PEC legacy eval a week after #280 is live"
     waiting_on: Pradeep, Harsh (review on TPE#280)
-    blocked_by: [tpe-cel-compile-and-registry-operators]
+    depends_on: [astra-cel-migration/tpe-cel-compile-and-registry-operators]
     work_compass_id: astra-cel-pec
     repos: [policy-engine-core, PolicyEventEnricher]
     prs:
