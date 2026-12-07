@@ -29,17 +29,19 @@ workstreams:
       - {ref: "cs-proto#3285", title: "Tag personal data in 4 replies before opening them to MCP", review: waiting, url: "https://github.com/carousell/cs-proto/pull/3285"}
       - {ref: "TrustPolicyEngine#287", title: "Refuse notes over 255 characters with a clear error", review: draft, url: "https://github.com/carousell/TrustPolicyEngine/pull/287"}
       - {ref: "bifrost-client#1067", title: "Leads see assistant drafts in Astra and continue one (WS-29)", review: draft, url: "https://github.com/carousell/bifrost-client/pull/1067"}
-      - {ref: "cs-mcp#118", title: "Assistant saves a validated policy as a draft (WS-27)", review: merged, url: "https://github.com/carousell/cs-mcp/pull/118"}
-      - {ref: "TrustPolicyEngine#275", title: "Agents save a policy draft in one transaction (WS-24)", review: merged, testing: prod, url: "https://github.com/carousell/TrustPolicyEngine/pull/275"}
-      - {ref: "TrustPolicyEngine#282", title: "Migration 0059: fast assistant-draft list (fixes prod timeout)", review: merged, url: "https://github.com/carousell/TrustPolicyEngine/pull/282"}
-      - {ref: "BifrostGateway#522", title: "MCP may call allow-listed write routes (WS-26)", review: merged, testing: prod, url: "https://github.com/carousell/BifrostGateway/pull/522"}
-      - {ref: "BifrostAuth#135", title: "Open MCP write only for allow-listed methods (WS-25)", review: merged, testing: prod, url: "https://github.com/carousell/BifrostAuth/pull/135"}
-      - {ref: "cs-proto#3275", title: "Contract for draft policies from Astra MCP (WS-23)", review: merged, url: "https://github.com/carousell/cs-proto/pull/3275"}
+      - {ref: "cs-mcp#118", title: "Assistant saves a validated policy as a draft (WS-27)", review: merged, closed_on: 2026-11-26, url: "https://github.com/carousell/cs-mcp/pull/118"}
+      - {ref: "TrustPolicyEngine#275", title: "Agents save a policy draft in one transaction (WS-24)", review: merged, testing: prod, closed_on: 2026-11-26, url: "https://github.com/carousell/TrustPolicyEngine/pull/275"}
+      - {ref: "TrustPolicyEngine#282", title: "Migration 0059: fast assistant-draft list (fixes prod timeout)", review: merged, closed_on: 2026-11-28, url: "https://github.com/carousell/TrustPolicyEngine/pull/282"}
+      - {ref: "BifrostGateway#522", title: "MCP may call allow-listed write routes (WS-26)", review: merged, testing: prod, closed_on: 2026-11-26, url: "https://github.com/carousell/BifrostGateway/pull/522"}
+      - {ref: "BifrostAuth#135", title: "Open MCP write only for allow-listed methods (WS-25)", review: merged, testing: prod, closed_on: 2026-11-26, url: "https://github.com/carousell/BifrostAuth/pull/135"}
+      - {ref: "cs-proto#3275", title: "Contract for draft policies from Astra MCP (WS-23)", review: merged, closed_on: 2026-11-26, url: "https://github.com/carousell/cs-proto/pull/3275"}
     threads:
       - {label: "Re-used image: show linked user", url: "https://carousell.slack.com/archives/C6415P6QZ/p1796299201851259"}
       - {label: "Astra category IDs (Marian)", url: "https://carousell.slack.com/archives/C6415P6QZ/p1796291699905629"}
       - {label: "Astra + Bifrost MCP live", url: "https://carousell.slack.com/archives/C04CFJS212P/p1795590151139759"}
       - {label: "Replay with past events (Guardian post)", url: "https://carousell.slack.com/archives/C03E53N5NNT/p1796462004089929"}
+    decisions:
+      - {id: "mcp-agent-access", "q": "Give Vipul's seller-ops agent a read-only Bifrost MCP service user?", "why": "He wants live Bifrost reads for a BQ seller agent; MCP today is per-user sign-in only.", "options": ["Service user, read-only roles", "Each person signs in", "Not now"], "lean": "Service user, after volume + routes are known", "since": "2026-11-25", "status": "open"}
     updated: 2026-12-07
   - id: bifrost-ui-registry-operators
     name: Astra UI · registry operators in Bifrost

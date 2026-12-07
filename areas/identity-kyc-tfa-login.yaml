@@ -31,6 +31,10 @@ workstreams:
       - {label: "Profile photo match RFC", url: "https://carousell.slack.com/archives/C03E53N5NNT/p1795699411028319"}
       - {label: "profile.gender gap (gender_v2)", url: "https://carousell.slack.com/archives/C020GFE6V7Z/p1796033540310809"}
       - {label: "TRUST-6994 switch-back incident", url: "https://carousell.slack.com/archives/C03E53N5NNT/p1796023042052379"}
+    decisions:
+      - {id: "ato-trigger", "q": "Netra ATO: start the scam model's sequence at the takeover instead of signup?", "why": "Models read from signup, so takeovers are missed; Raffie wants to align on the trigger.", "options": ["Takeover to first listing/chat", "Keep signup trigger, add takeover flag", "Not now"], "lean": "Takeover trigger; Adarsh supplies hack times", "since": "2026-11-27", "status": "open"}
+      - {id: "photo-match-rfc", "q": "Harsh's photo-match RFC: ship 48-bit pHash match to suspended users, shadow first?", "why": "Adarsh asked 4 checks and a risk signal, not suspend; RFC waits on your call.", "options": ["Approve after Adarsh's checks", "Approve now, shadow only", "Hold"], "lean": "Approve after checks; start as risk signal", "since": "2026-11-30", "status": "open"}
+      - {id: "profile-gender", "q": "profile.gender: back Dharmraj's gender_v2 field, or serve legacy field from attribute?", "why": "Serving from attribute loses custom values; Dharmraj recommends gender_v2.", "options": ["Back gender_v2 (new field, old one kept)", "Serve profile.gender from attribute", "Callers read attribute; deprecate field"], "lean": "Back gender_v2", "since": "2026-12-02", "status": "open"}
     updated: 2026-12-04
   - id: kyc-singpass-login
     name: KYC · Singpass verification

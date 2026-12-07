@@ -31,6 +31,8 @@ workstreams:
     work_compass_id: openviking
     docs:
       - {label: Runbook, path: /Users/rajkannan/.claude-work/skills/ops-runbook/openviking-local-memory.md}
+    decisions:
+      - {id: "memory-scope", "q": "Keep OpenViking memory, scoped to each repo?", "why": "Only 4 of 302 recalled memories were used; most were from other repos.", "options": ["Scope per repo", "Stronger local model", "Turn it off"], "lean": "Scope per repo for 1 week, then measure", "since": "2026-11-24", "status": "open"}
     updated: 2026-11-24
   - id: ops-agent
     name: Ops agent

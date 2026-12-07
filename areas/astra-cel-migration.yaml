@@ -34,8 +34,8 @@ workstreams:
       - {ref: "TrustPolicyEngine#288", title: "Refuse a policy whose group belongs to another event", review: waiting, url: "https://github.com/carousell/TrustPolicyEngine/pull/288"}
       - {ref: "TrustPolicyEngine#278", title: "CreateCriterion: criteria from event proto, no migrations", review: draft, url: "https://github.com/carousell/TrustPolicyEngine/pull/278"}
       - {ref: "cs-proto#3300", title: "CreateCriterion RPC contract", review: waiting, url: "https://github.com/carousell/cs-proto/pull/3300"}
-      - {ref: "TrustPolicyEngine#270", title: "Save check: refuse filters the CEL compiler can't compile", review: merged, url: "https://github.com/carousell/TrustPolicyEngine/pull/270"}
-      - {ref: "TrustPolicyEngine#271", title: "Compiler: length() to size(), userHistory pin", review: merged, url: "https://github.com/carousell/TrustPolicyEngine/pull/271"}
+      - {ref: "TrustPolicyEngine#270", title: "Save check: refuse filters the CEL compiler can't compile", review: merged, closed_on: 2026-11-24, url: "https://github.com/carousell/TrustPolicyEngine/pull/270"}
+      - {ref: "TrustPolicyEngine#271", title: "Compiler: length() to size(), userHistory pin", review: merged, closed_on: 2026-11-24, url: "https://github.com/carousell/TrustPolicyEngine/pull/271"}
     threads:
       - {label: "Review ask: TPE #273, #279, #280", url: "https://carousell.slack.com/archives/C03E53N5NNT/p1795776506885109"}
       - {label: "Last 2 sync policies to CEL", url: "https://carousell.slack.com/archives/C03E53N5NNT/p1795510284633379"}
@@ -54,7 +54,7 @@ workstreams:
     work_compass_id: astra-cel-pec
     repos: [policy-engine-core, PolicyEventEnricher]
     prs:
-      - {ref: "PolicyEventEnricher#232", title: "Profile update events: set user_id so they reach CEL", review: merged, url: "https://github.com/carousell/PolicyEventEnricher/pull/232"}
+      - {ref: "PolicyEventEnricher#232", title: "Profile update events: set user_id so they reach CEL", review: merged, closed_on: 2026-11-26, url: "https://github.com/carousell/PolicyEventEnricher/pull/232"}
     threads:
       - {label: "Review ask: TPE #280 (CEL default)", url: "https://carousell.slack.com/archives/C03E53N5NNT/p1795776506885109"}
       - {label: "Profile update userId fix (PEE#232)", url: "https://carousell.slack.com/archives/C03E53N5NNT/p1795681035410999"}

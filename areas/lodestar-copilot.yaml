@@ -50,6 +50,8 @@ workstreams:
     threads:
       - {label: "Daily report failing (Dec 5)", url: "https://carousell.slack.com/archives/C0B0ZCLSK1N/p1796564176644199"}
       - {label: "Weekly moderator report", url: "https://carousell.slack.com/archives/C0B0ZCLSK1N/p1795491889391239"}
+    decisions:
+      - {id: "analytics-host", "q": "Analytics: which service hosts moderator tracking?", "why": "First of 5 open RFC decisions; code can't start until it's picked.", "options": ["Bifrost gateway", "Lodestar", "New service"], "lean": "Lodestar, keeps data near cases", "since": "2026-11-24", "status": "open"}
     updated: 2026-12-07
   - id: llm-output-parsing
     name: LLM output parsing · accept shapes models emit

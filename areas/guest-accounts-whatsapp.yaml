@@ -33,4 +33,6 @@ workstreams:
     threads:
       - {label: "Guest WhatsApp flow (claim)", url: "https://carousell.slack.com/archives/C085EB9JKGT/p1793000765424839"}
       - {label: "Guest backlog ask", url: "https://carousell.slack.com/archives/C03E53N5NNT/p1794972600513449"}
+    decisions:
+      - {id: "guest-prs", "q": "Chase guest-account PRs or close them?", "why": "7 PRs idle in review since October.", "options": ["Chase reviewers", "Close unneeded ones", "Ask product"], "lean": "Ask product which still matter", "since": "2026-11-24", "status": "open"}
     updated: 2026-11-24

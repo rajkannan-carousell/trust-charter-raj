@@ -29,4 +29,7 @@ workstreams:
       - {label: "Trust GCP cost dashboard", url: "https://carousell.slack.com/archives/C03E53N5NNT/p1795160580889859"}
     docs:
       - {label: HANDOFF.md, path: /Users/rajkannan/Documents/Carousell/worktrees/cs-project-docs-trust-cost-findings/HANDOFF.md}
+    decisions:
+      - {id: "cost-a21-a23", "q": "Split A21 and re-raise A23?", "why": "A23 went to UserSvc master by mistake and was reverted; drafts can't be promoted until decided.", "options": ["Re-raise A23 as a PR", "Split A21 in two", "Drop both"], "lean": "Re-raise A23 as a normal PR", "since": "2026-11-24", "status": "open"}
+      - {id: "jwt-rotation", "q": "Rotate the JWT secret as part of cost cleanup?", "why": "Found during the cost audit; it is a security change, not a cost one.", "options": ["Own ticket", "Bundle with cost PRs", "Skip"], "lean": "Own ticket, separate from cost", "since": "2026-11-24", "status": "open"}
     updated: 2026-11-24
