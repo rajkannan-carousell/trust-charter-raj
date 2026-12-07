@@ -24,6 +24,8 @@ workstreams:
       - {ref: "AuthSvc#135", title: "Stop logging tokens; Unauthenticated as expected", review: waiting, testing: staging, url: "https://github.com/carousell/AuthSvc/pull/135"}
       - {ref: "PolicyEventEnricher#229", title: "Configurable Kafka compression (lz4)", review: draft, testing: staging, url: "https://github.com/carousell/PolicyEventEnricher/pull/229"}
       - {ref: "UserAggregatorSvc#233", title: "Stop logging \"user not found\" on lookups", review: draft, testing: staging, url: "https://github.com/carousell/UserAggregatorSvc/pull/233"}
+      - {ref: "user-aux#835", title: "KYC cache timeout unit (ms) and always-on trusted-device error log", review: draft, url: "https://github.com/carousell/user-aux/pull/835"}
+      - {ref: "policy-engine-core#214", title: "Drop unused policy_decision_latencies histogram", review: draft, url: "https://github.com/carousell/policy-engine-core/pull/214"}
     threads:
       - {label: "Trust GCP cost tracker", url: "https://carousell.slack.com/archives/C03E53N5NNT/p1795442742755469"}
       - {label: "Trust GCP cost dashboard", url: "https://carousell.slack.com/archives/C03E53N5NNT/p1795160580889859"}

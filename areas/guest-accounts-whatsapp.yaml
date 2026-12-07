@@ -30,6 +30,7 @@ workstreams:
       - {ref: "offer#1048", title: "Seller reply to WhatsApp guest skips guest email", review: waiting, testing: staging, url: "https://github.com/carousell/offer/pull/1048"}
       - {ref: "api-gateway#3825", title: "Deprecate legacy guest contact-seller", review: waiting, testing: staging, url: "https://github.com/carousell/api-gateway/pull/3825"}
       - {ref: "ContentModeration#467", title: "Label guest-claim signups and account deactivate/reactivate rows", review: waiting, url: "https://github.com/carousell/ContentModeration/pull/467"}
+      - {ref: "prometheus-config#1728", title: "Alert: guest_login_token_issued (user)", review: waiting, url: "https://github.com/carousell/prometheus-config/pull/1728"}
     threads:
       - {label: "Guest WhatsApp flow (claim)", url: "https://carousell.slack.com/archives/C085EB9JKGT/p1793000765424839"}
       - {label: "Guest backlog ask", url: "https://carousell.slack.com/archives/C03E53N5NNT/p1794972600513449"}

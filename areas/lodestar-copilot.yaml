@@ -31,6 +31,8 @@ workstreams:
       - {ref: "bifrost-client#1023", title: "Lodestar evidence: untick Hit ORA accounts", review: approved, url: "https://github.com/carousell/bifrost-client/pull/1023"}
       - {ref: "bifrost-client#1024", title: "Lodestar evidence: system messages as chips", review: approved, url: "https://github.com/carousell/bifrost-client/pull/1024"}
       - {ref: "bifrost-client#1032", title: "Lodestar evidence: search chat selection in listings", review: waiting, blocker: CI failing, url: "https://github.com/carousell/bifrost-client/pull/1032"}
+      - {ref: "bifrost-client#851", title: "Evidence Canvas: moderation review sub-module", review: waiting, url: "https://github.com/carousell/bifrost-client/pull/851"}
+      - {ref: "bifrost-client#863", title: "Evidence Canvas: UX improvements and bug fixes", review: waiting, url: "https://github.com/carousell/bifrost-client/pull/863"}
     threads:
       - {label: "Hit ORA + Singpass feedback", url: "https://carousell.slack.com/archives/C0BJLA619LP/p1795597310863119"}
       - {label: "Singpass related accounts in LS", url: "https://carousell.slack.com/archives/C6415P6QZ/p1795426555795179"}
@@ -76,3 +78,25 @@ workstreams:
     prs:
       - {ref: "lodestar#75", title: "chat_messages: poll Pinot controller for brokers", review: waiting, url: "https://github.com/carousell/lodestar/pull/75"}
     updated: 2026-11-24
+  - id: older-open-prs
+    name: Older Lodestar PRs still open (Apr–Aug)
+    what: >-
+      Eleven Lodestar, bifrost-client, BifrostGateway and cs-proto PRs opened Apr–Aug 2026 that never merged;
+      each needs merge, rebase or close.
+    status: idle
+    next: Decide per PR, merge, rebase or close
+    waiting_on: Raj
+    repos: [lodestar, bifrost-client, BifrostGateway, cs-proto]
+    prs:
+      - {ref: "lodestar#23", title: "Upgrade proto to v0.0.7, unit test gaps, flagging pipeline integration tests", review: waiting, url: "https://github.com/carousell/lodestar/pull/23"}
+      - {ref: "lodestar#27", title: "Suppress expected NotFound/FailedPrecondition errors from Sentry", review: waiting, url: "https://github.com/carousell/lodestar/pull/27"}
+      - {ref: "lodestar#30", title: "Rename sendbirdMessageLimit → sendbirdMessageLimitPerOffer", review: waiting, url: "https://github.com/carousell/lodestar/pull/30"}
+      - {ref: "lodestar#33", title: "Synthetic timestamp for injected deleted-message tombstones", review: waiting, url: "https://github.com/carousell/lodestar/pull/33"}
+      - {ref: "lodestar#37", title: "Integration tests: analysis pipeline + image evidence flow", review: waiting, url: "https://github.com/carousell/lodestar/pull/37"}
+      - {ref: "lodestar#44", title: "Resolve and persist flagged-user role from Pinot, offer-svc fallback", review: waiting, url: "https://github.com/carousell/lodestar/pull/44"}
+      - {ref: "lodestar#47", title: "Rename isXtrainEligible → isPreprocessorEligible; minTextRunes 5", review: waiting, url: "https://github.com/carousell/lodestar/pull/47"}
+      - {ref: "lodestar#63", title: "Cap context assembly with a total budget under the caller deadline", review: waiting, url: "https://github.com/carousell/lodestar/pull/63"}
+      - {ref: "bifrost-client#911", title: "Copilot case screen: Context/Evidence/Decision flow + batched close", review: waiting, url: "https://github.com/carousell/bifrost-client/pull/911"}
+      - {ref: "BifrostGateway#426", title: "Bump lodestar client proto to v0.0.12", review: waiting, url: "https://github.com/carousell/BifrostGateway/pull/426"}
+      - {ref: "cs-proto#1775", title: "Add prompt_template_id to Experiment message", review: waiting, url: "https://github.com/carousell/cs-proto/pull/1775"}
+    updated: 2026-12-07

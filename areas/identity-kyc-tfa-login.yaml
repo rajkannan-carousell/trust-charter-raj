@@ -26,6 +26,9 @@ workstreams:
     repos: [UserSvc, user-aux]
     prs:
       - {ref: "UserSvc#759", title: "Login: SMS instead of email for identity TFA", review: waiting, blocker: CI failing, url: "https://github.com/carousell/UserSvc/pull/759"}
+      - {ref: "user-aux#818", title: "TFA: send SMS instead of Singpass when it can't work for the user", review: waiting, url: "https://github.com/carousell/user-aux/pull/818"}
+      - {ref: "prometheus-config#1774", title: "Alerts: user-aux Singpass TFA overwrite name-mismatch", review: waiting, url: "https://github.com/carousell/prometheus-config/pull/1774"}
+      - {ref: "prometheus-config#1559", title: "TFA monitoring alerts for user-aux, per-platform thresholds", review: waiting, url: "https://github.com/carousell/prometheus-config/pull/1559"}
     threads:
       - {label: "ATO trigger (Raffie)", url: "https://carousell.slack.com/archives/C03N03TSTQE/p1795772768976739"}
       - {label: "Profile photo match RFC", url: "https://carousell.slack.com/archives/C03E53N5NNT/p1795699411028319"}
@@ -47,6 +50,9 @@ workstreams:
     repos: [user-aux, cs-cd]
     prs:
       - {ref: "cs-cd#209", title: "Add features.yml stub for mock-singpass", review: waiting, url: "https://github.com/carousell/cs-cd/pull/209"}
+      - {ref: "user-aux#837", title: "KYC: record how users authenticate on Singpass Login", review: waiting, url: "https://github.com/carousell/user-aux/pull/837"}
+      - {ref: "user-aux#821", title: "KYC: count Singpass Login callbacks before validation", review: waiting, url: "https://github.com/carousell/user-aux/pull/821"}
+      - {ref: "prometheus-config#1741", title: "Alerts: Singpass identity migration for user-aux and user", review: waiting, url: "https://github.com/carousell/prometheus-config/pull/1741"}
     threads:
       - {label: "Singpass KYC chat block bug", url: "https://carousell.slack.com/archives/C5584R2EP/p1794828869421129"}
     updated: 2026-11-24

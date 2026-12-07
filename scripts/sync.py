@@ -72,14 +72,17 @@ def rewrite_pr_lines(path, states):
             continue
         ref, pr = m.group(1), states[m.group(1)]
         new = review_of(pr)
-        old = re.search(r"review: (\w+)", line).group(1)
-        line2 = re.sub(r"review: \w+", f"review: {new}", line)
+        old = re.search(r'review: "?(\w+)"?', line).group(1)
+        line2 = re.sub(r'review: "?\w+"?', f"review: {new}", line)
         closed = (pr.get("mergedAt") or pr.get("closedAt") or "")[:10]
         if new in ("merged", "closed") and closed and "closed_on:" not in line2:
             line2 = line2.replace(", url:", f", closed_on: {closed}, url:")
         if line2 != line:
             lines[i] = line2
-            changed.append(f"{ref}: {old} → {new}" if old != new else f"{ref}: closed on {closed}")
+            if old != new:
+                changed.append(f"{ref}: {old} → {new}")
+            elif "closed_on" in line2 and "closed_on" not in line:
+                changed.append(f"{ref}: closed on {closed}")
     if changed and not DRY:
         path.write_text("\n".join(lines) + "\n")
     return changed
@@ -165,7 +168,7 @@ def main():
             untracked.append(ref)
 
     lines = [f"# Charter sync {TODAY}" + (" (dry run)" if DRY else ""), "",
-             f"PRs checked: {len(states)}/{len(refs)}"]
+             f"Charter PRs checked: {len(refs & states.keys())}/{len(refs)}"]
     for f, c in pr_changes.items():
         lines += [f"- {f}: " + "; ".join(c)]
     if not pr_changes:

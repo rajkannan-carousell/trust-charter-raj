@@ -26,7 +26,7 @@ areas:
     status: blocked
     blocker: In review since Oct 23 with no reviewer response
     waiting_on: Reviewers, or your call to close
-    open_prs: 7
+    open_prs: 8
 - id: lodestar-copilot
   name: Lodestar · moderator copilot for chat fraud
   status: blocked
@@ -37,7 +37,7 @@ areas:
     status: blocked
     blocker: Approved PRs not merged (needs your merge clicks)
     waiting_on: Raj
-    open_prs: 5
+    open_prs: 7
   - id: moderator-journey-analytics
     name: Moderator journey analytics + daily report
     status: blocked
@@ -52,6 +52,11 @@ areas:
     status: moving
     waiting_on: Reviewers
     open_prs: 1
+  - id: older-open-prs
+    name: Older Lodestar PRs still open (Apr–Aug)
+    status: idle
+    waiting_on: Raj
+    open_prs: 11
 - id: pec-performance
   name: Policy engine performance (PEC)
   status: blocked
@@ -72,12 +77,12 @@ areas:
     name: TFA · login method choice + ATO trigger
     status: pending-decision
     waiting_on: Raj
-    open_prs: 1
+    open_prs: 4
   - id: kyc-singpass-login
     name: KYC · Singpass verification
     status: moving
     waiting_on: Reviewers
-    open_prs: 1
+    open_prs: 4
 - id: trust-gcp-cost
   name: Trust GCP cost reduction
   status: pending-decision
@@ -87,7 +92,7 @@ areas:
     name: Quick wins · logging, lz4, cache
     status: pending-decision
     waiting_on: Raj (JWT rotation and A21/A23 calls)
-    open_prs: 3
+    open_prs: 5
 - id: web-fingerprint-bot-defense
   name: Web fingerprint + IP intel · bot and scraping defense
   status: pending-decision
