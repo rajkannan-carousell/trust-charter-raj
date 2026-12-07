@@ -1,0 +1,16 @@
+# What capture reads. scan.py (launchd, hourly, no LLM) handles the "local" sources;
+# the morning brief reads the "connector" sources in-session through MCP (launchd has no Slack/Drive access).
+local:
+  github_prs: {author: "@me", org: carousell}
+  cs_project_docs: {path: ~/Documents/Carousell/code/go/src/github.com/carousell/cs-project-docs, scope: projects/trust}
+  session_ledger: ledger/
+connector:
+  slack_channels:            # read new messages + threads you are in, since the last brief
+    - C03E53N5NNT
+    - C6415P6QZ
+    - C04CFJS212P
+    - C08F1K1L7UN
+    - C0B0ZCLSK1N
+    - C03N03TSTQE
+  gemini_notes: {drive_query: "title contains 'Notes by Gemini'"}
+  artifacts: [claude-artifacts list_artifacts, builderos list_artifacts]

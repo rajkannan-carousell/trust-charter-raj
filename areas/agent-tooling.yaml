@@ -1,7 +1,7 @@
 id: agent-tooling
 name: Agent tooling · memory, charter, ops agent
 what: >-
-  The AI-agent setup Raj works with: this trust-charter memory, the local OpenViking memory trial, and an
+  The AI-agent setup Raj works with: this trust-charter-raj memory, the local OpenViking memory trial, and an
   Ops agent for on-call/operational work.
 why: Move across 8+ bets without losing context or re-explaining.
 status: moving

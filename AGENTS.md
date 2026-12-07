@@ -1,4 +1,4 @@
-# Agent rules for trust-charter
+# Agent rules for trust-charter-raj
 
 Private, structured memory of Raj's Trust work. Read it instead of guessing status from prose.
 
