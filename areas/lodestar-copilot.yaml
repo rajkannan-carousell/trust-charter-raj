@@ -1,0 +1,76 @@
+id: lodestar-copilot
+name: Lodestar · moderator copilot for chat fraud
+what: >-
+  Lodestar reads a flagged user's chats with an LLM, the code verifies the evidence, and it recommends
+  SUSPEND / INVESTIGATE / NO_ACTION to moderators, who make the call in the Evidence Canvas (bifrost-client).
+why: Faster, evidence-backed moderation decisions on chat scams.
+status: blocked
+next_move: Fix the daily report run, merge the 4 approved Evidence Canvas PRs
+owner: Raj
+work_compass_id: lodestar
+cs_project_docs: [projects/trust/lodestar]
+updated: 2026-12-07
+workstreams:
+  - id: evidence-canvas-fixes
+    name: Evidence Canvas · moderator feedback fixes
+    what: >-
+      Fixes to the moderator-facing evidence screen in bifrost-client from moderator feedback
+      (report ids, links, Hit KW/ORA, system messages, chat search).
+    status: blocked
+    now: "4 PRs approved since Oct 29, not merged; #1032 CI failing"
+    next: "Merge the 4; fix CI on #1032; build Hit ORA + Singpass feedback"
+    blocker: Approved PRs not merged (needs your merge clicks)
+    blocked_by: [Raj]
+    waiting_on: Raj
+    since: 2026-10-29
+    work_compass_id: lodestar-evidence
+    repos: [bifrost-client]
+    prs:
+      - {ref: "bifrost-client#1017", title: "Lodestar evidence: keep report_id when normalizing", review: approved, url: "https://github.com/carousell/bifrost-client/pull/1017"}
+      - {ref: "bifrost-client#1022", title: "Lodestar evidence: feedback fixes for Links, Hit KW", review: approved, url: "https://github.com/carousell/bifrost-client/pull/1022"}
+      - {ref: "bifrost-client#1023", title: "Lodestar evidence: untick Hit ORA accounts", review: approved, url: "https://github.com/carousell/bifrost-client/pull/1023"}
+      - {ref: "bifrost-client#1024", title: "Lodestar evidence: system messages as chips", review: approved, url: "https://github.com/carousell/bifrost-client/pull/1024"}
+      - {ref: "bifrost-client#1032", title: "Lodestar evidence: search chat selection in listings", review: waiting, blocker: CI failing, url: "https://github.com/carousell/bifrost-client/pull/1032"}
+    threads:
+      - {label: "Hit ORA + Singpass feedback", url: "https://carousell.slack.com/archives/C0BJLA619LP/p1795597310863119"}
+      - {label: "Singpass related accounts in LS", url: "https://carousell.slack.com/archives/C6415P6QZ/p1795426555795179"}
+    updated: 2026-11-25
+  - id: moderator-journey-analytics
+    name: Moderator journey analytics + daily report
+    what: >-
+      Measure how moderators use Lodestar (journey analytics RFC) and the daily moderator report job,
+      which has failed on Dec 3–5 because the scripts folder is missing from the run.
+    status: blocked
+    now: Daily report failed Dec 4 and 5 (scripts folder missing); RFC draft on BuilderOS, no code
+    next: Fix the report run; close 5 open RFC decisions; share with Tung
+    blocker: Daily report job missing its scripts folder
+    waiting_on: Raj
+    since: 2026-12-03
+    work_compass_id: lodestar-analytics
+    threads:
+      - {label: "Daily report failing (Dec 5)", url: "https://carousell.slack.com/archives/C0B0ZCLSK1N/p1796564176644199"}
+      - {label: "Weekly moderator report", url: "https://carousell.slack.com/archives/C0B0ZCLSK1N/p1795491889391239"}
+    updated: 2026-12-07
+  - id: llm-output-parsing
+    name: LLM output parsing · accept shapes models emit
+    what: Lodestar's response parser accepts the counter and case-id shapes the model actually returns.
+    status: moving
+    now: Fix committed on branch fix/llm-parse-model-emitted-shapes; more edits uncommitted
+    next: Finish, run the eval harness, open the PR
+    waiting_on: Raj (OK to open the PR)
+    work_compass_id: lodestar-llm-parse
+    repos: [lodestar]
+    docs:
+      - {label: HANDOFF.md, path: /Users/rajkannan/Documents/Carousell/code/go/src/github.com/carousell/lodestar/HANDOFF.md}
+    updated: 2026-11-24
+  - id: pinot-broker-polling
+    name: Chat history · poll Pinot brokers
+    what: Lodestar reads chat_messages by asking the Pinot controller for live brokers instead of fixed hosts.
+    status: moving
+    next: Get lodestar#75 reviewed
+    waiting_on: Reviewers
+    work_compass_id: lodestar-pinot
+    repos: [lodestar]
+    prs:
+      - {ref: "lodestar#75", title: "chat_messages: poll Pinot controller for brokers", review: waiting, url: "https://github.com/carousell/lodestar/pull/75"}
+    updated: 2026-11-24

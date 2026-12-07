@@ -1,0 +1,37 @@
+id: pec-performance
+name: Policy engine performance (PEC)
+what: >-
+  Keep policy-engine-core (PEC) fast and cheap as policies grow: plan the signals a request needs once
+  and batch keyword-bucket lookups (task P4.4).
+why: PEC traffic rose 3x from new policies; latency and cost follow.
+status: blocked
+next_move: Get PEC#203 reviewed; decide on option B (#204)
+owner: Raj
+work_compass_id: pec-perf
+cs_project_docs: [projects/trust/astra-mcp]
+updated: 2026-12-04
+workstreams:
+  - id: signal-planner-p4-4
+    name: Signal planner · plan once, batch buckets (P4.4)
+    what: >-
+      PEC works out which signals a policy run needs once per request and batches keyword-bucket lookups;
+      option B is a generic signal registry.
+    status: blocked
+    now: >-
+      PEC#203 open since Nov 12. 3x PEC traffic traced to 4 grown policy groups; asked Dharmraj and
+      Pradeep whether it stays.
+    next: "Review #203; pick option B or not"
+    blocker: PEC#203 waiting review; traffic question open with Dharmraj, Pradeep
+    blocked_by: [Reviewers, Dharmraj, Pradeep]
+    waiting_on: Reviewers; Dharmraj, Pradeep
+    since: 2026-11-12
+    aliases: [P4.4]
+    work_compass_id: pec-planner
+    repos: [policy-engine-core]
+    prs:
+      - {ref: "policy-engine-core#203", title: "P4.4: plan signals once, batch keyword buckets", review: waiting, testing: local, url: "https://github.com/carousell/policy-engine-core/pull/203"}
+      - {ref: "policy-engine-core#204", title: "P4.4 option B: generic signal registry", review: draft, testing: local, url: "https://github.com/carousell/policy-engine-core/pull/204"}
+    threads:
+      - {label: "PEC traffic up 3x (new policies)", url: "https://carousell.slack.com/archives/C08F1K1L7UN/p1796368411097099"}
+      - {label: "Policy cleanup ask (engine load)", url: "https://carousell.slack.com/archives/C03E53N5NNT/p1795511700213049"}
+    updated: 2026-12-04

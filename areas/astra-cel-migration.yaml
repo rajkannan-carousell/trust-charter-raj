@@ -1,0 +1,61 @@
+id: astra-cel-migration
+name: Astra policy engine · CEL migration
+what: >-
+  Move Astra trust-policy evaluation from the legacy evaluator to CEL (compiled at publish in
+  TrustPolicyEngine), so PEC and PEE evaluate the same compiled rules; legacy runs as shadow, then is removed.
+why: One evaluator, policies checked at save time instead of failing at runtime.
+status: blocked
+next_move: "Get Pradeep and Harsh to review TPE #273, #279, #280, #288"
+owner: Raj
+work_compass_id: astra-cel
+cs_project_docs: [projects/trust/astra-rule-engine, projects/trust/astra-mcp]
+updated: 2026-12-07
+workstreams:
+  - id: tpe-cel-compile-and-registry-operators
+    name: TPE · compile CEL at publish + registry operators
+    what: >-
+      TrustPolicyEngine compiles each policy's filters to CEL when it is saved/published, adds registry
+      operators, and returns errors instead of panicking on bad policies.
+    status: blocked
+    now: >-
+      No reviews on #273, #279, #280 since Nov 27, re-asked Dec 4. #288 opened Dec 6 after a chat
+      policy was saved into a listing group on Dec 5.
+    next: Merge all four; remove legacy eval a week after live
+    blocker: "No reviews on TPE #273, #279, #280, #288; Harsh's OK on TPE prod config"
+    blocked_by: [Pradeep, Harsh]
+    waiting_on: Pradeep, Harsh
+    since: 2026-11-25
+    work_compass_id: astra-cel-tpe
+    repos: [TrustPolicyEngine, cs-proto]
+    prs:
+      - {ref: "TrustPolicyEngine#273", title: "Registry operators + CEL by default at publish (replaces #267)", review: waiting, url: "https://github.com/carousell/TrustPolicyEngine/pull/273"}
+      - {ref: "TrustPolicyEngine#279", title: "Policy save path: errors, not panics (replaces #277)", review: waiting, url: "https://github.com/carousell/TrustPolicyEngine/pull/279"}
+      - {ref: "TrustPolicyEngine#280", title: "Publish: CEL by default on PEE and PEC, legacy as shadow", review: waiting, url: "https://github.com/carousell/TrustPolicyEngine/pull/280"}
+      - {ref: "TrustPolicyEngine#288", title: "Refuse a policy whose group belongs to another event", review: waiting, url: "https://github.com/carousell/TrustPolicyEngine/pull/288"}
+      - {ref: "TrustPolicyEngine#278", title: "CreateCriterion: criteria from event proto, no migrations", review: draft, url: "https://github.com/carousell/TrustPolicyEngine/pull/278"}
+      - {ref: "cs-proto#3300", title: "CreateCriterion RPC contract", review: waiting, url: "https://github.com/carousell/cs-proto/pull/3300"}
+      - {ref: "TrustPolicyEngine#270", title: "Save check: refuse filters the CEL compiler can't compile", review: merged, url: "https://github.com/carousell/TrustPolicyEngine/pull/270"}
+      - {ref: "TrustPolicyEngine#271", title: "Compiler: length() to size(), userHistory pin", review: merged, url: "https://github.com/carousell/TrustPolicyEngine/pull/271"}
+    threads:
+      - {label: "Review ask: TPE #273, #279, #280", url: "https://carousell.slack.com/archives/C03E53N5NNT/p1795776506885109"}
+      - {label: "Last 2 sync policies to CEL", url: "https://carousell.slack.com/archives/C03E53N5NNT/p1795510284633379"}
+      - {label: "CEL rollout notice (on-call)", url: "https://carousell.slack.com/archives/C08F1K1L7UN/p1794581412764009"}
+    updated: 2026-12-07
+  - id: pec-cel-default
+    name: PEC · CEL as the default evaluator
+    what: >-
+      policy-engine-core (PEC) and PolicyEventEnricher (PEE) run the CEL-compiled rules by default once
+      TPE #280 ships; the legacy evaluator is then removed.
+    status: moving
+    now: "TPE#280 makes CEL the default on PEC + PEE at publish; PEE#232 (profile events reach CEL) merged"
+    next: "Remove PEC legacy eval a week after #280 is live"
+    waiting_on: Pradeep, Harsh (review on TPE#280)
+    blocked_by: [tpe-cel-compile-and-registry-operators]
+    work_compass_id: astra-cel-pec
+    repos: [policy-engine-core, PolicyEventEnricher]
+    prs:
+      - {ref: "PolicyEventEnricher#232", title: "Profile update events: set user_id so they reach CEL", review: merged, url: "https://github.com/carousell/PolicyEventEnricher/pull/232"}
+    threads:
+      - {label: "Review ask: TPE #280 (CEL default)", url: "https://carousell.slack.com/archives/C03E53N5NNT/p1795776506885109"}
+      - {label: "Profile update userId fix (PEE#232)", url: "https://carousell.slack.com/archives/C03E53N5NNT/p1795681035410999"}
+    updated: 2026-11-27

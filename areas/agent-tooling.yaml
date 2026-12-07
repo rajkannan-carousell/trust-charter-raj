@@ -1,0 +1,42 @@
+id: agent-tooling
+name: Agent tooling · memory, charter, ops agent
+what: >-
+  The AI-agent setup Raj works with: this trust-charter memory, the local OpenViking memory trial, and an
+  Ops agent for on-call/operational work.
+why: Move across 8+ bets without losing context or re-explaining.
+status: moving
+next_move: Decide OpenViking scope (or drop it) by 2026-12-18; start the Ops agent
+owner: Raj
+work_compass_id: memory
+updated: 2026-12-07
+workstreams:
+  - id: trust-charter-memory
+    name: Trust charter · structured memory for agents
+    what: >-
+      This repo: one status file per area with workstreams, blockers and PRs, read by Claude sessions and
+      skills instead of long prose.
+    status: moving
+    now: Repo created with schema and 9 areas seeded from Work Compass
+    next: Session start hook reads INDEX.yaml; /capture writes here after approval
+    waiting_on: Raj (review the seeded areas)
+    docs:
+      - {label: "Trust Navigator design", url: "https://claude.ai/artifact/Jg5uBkvsir6m8sT7UDQFeh"}
+    updated: 2026-12-07
+  - id: openviking-memory-trial
+    name: OpenViking · local memory trial
+    what: Local vector memory (OpenViking + Ollama) used by Claude sessions; on trial in all repos except kubera.
+    status: pending-decision
+    next: Decide scope per repo, keep only as search, or drop
+    waiting_on: Raj
+    work_compass_id: openviking
+    docs:
+      - {label: Runbook, path: /Users/rajkannan/.claude-work/skills/ops-runbook/openviking-local-memory.md}
+    updated: 2026-11-24
+  - id: ops-agent
+    name: Ops agent
+    what: An agent for operational work; week-of-Dec-4 goal, not started.
+    status: idle
+    next: Define scope and start
+    waiting_on: Raj
+    work_compass_id: ops-agent
+    updated: 2026-12-04

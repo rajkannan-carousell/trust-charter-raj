@@ -1,0 +1,48 @@
+id: identity-kyc-tfa-login
+name: Identity · KYC, two-factor login, account takeover
+what: >-
+  How users prove who they are: Singpass KYC, which two-factor (TFA) method a login gets, account-takeover
+  (ATO) force triggers, and profile-data gaps like gender_v2.
+why: Stop account takeovers without blocking real users at login.
+status: pending-decision
+next_move: Reply to Raffie on the ATO trigger; back or change the gender_v2 plan
+owner: Raj
+work_compass_id: identity
+cs_project_docs: [projects/trust/tfa-login]
+updated: 2026-12-04
+workstreams:
+  - id: tfa-method-and-ato-trigger
+    name: TFA · login method choice + ATO trigger
+    what: >-
+      Which TFA method fires at login (SMS vs email etc.), the ATO force trigger Raffie asked about,
+      the profile-photo match RFC and Dharmraj's gender_v2 plan.
+    status: pending-decision
+    now: >-
+      No reply yet on Raffie's ATO trigger, the photo-match call or gender_v2. TRUST-6994: user-db-5
+      Postgres stopped after you asked if it was safe. UserSvc#759 CI failing.
+    next: Reply to Raffie; book the photo-match call; back gender_v2 or pick another option
+    waiting_on: Raj
+    work_compass_id: tfa
+    repos: [UserSvc, user-aux]
+    prs:
+      - {ref: "UserSvc#759", title: "Login: SMS instead of email for identity TFA", review: waiting, blocker: CI failing, url: "https://github.com/carousell/UserSvc/pull/759"}
+    threads:
+      - {label: "ATO trigger (Raffie)", url: "https://carousell.slack.com/archives/C03N03TSTQE/p1795772768976739"}
+      - {label: "Profile photo match RFC", url: "https://carousell.slack.com/archives/C03E53N5NNT/p1795699411028319"}
+      - {label: "profile.gender gap (gender_v2)", url: "https://carousell.slack.com/archives/C020GFE6V7Z/p1796033540310809"}
+      - {label: "TRUST-6994 switch-back incident", url: "https://carousell.slack.com/archives/C03E53N5NNT/p1796023042052379"}
+    updated: 2026-12-04
+  - id: kyc-singpass-login
+    name: KYC · Singpass verification
+    what: Singpass-based identity verification in user-aux, plus the mock-singpass service for testing.
+    status: moving
+    now: "user-aux#834 merged; #837 open"
+    next: Get user-aux#837 reviewed
+    waiting_on: Reviewers
+    work_compass_id: kyc-singpass
+    repos: [user-aux, cs-cd]
+    prs:
+      - {ref: "cs-cd#209", title: "Add features.yml stub for mock-singpass", review: waiting, url: "https://github.com/carousell/cs-cd/pull/209"}
+    threads:
+      - {label: "Singpass KYC chat block bug", url: "https://carousell.slack.com/archives/C5584R2EP/p1794828869421129"}
+    updated: 2026-11-24

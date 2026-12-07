@@ -1,0 +1,36 @@
+id: guest-accounts-whatsapp
+name: Guest accounts · WhatsApp chat without signup
+what: >-
+  Let a buyer contact a seller as a WhatsApp guest and later claim a real account, with guardrails
+  (banned numbers, fail-closed limits) and deprecation of the old email-guest flow.
+why: More buyer conversations without opening a new abuse path.
+status: blocked
+next_move: Chase reviews on the guest PRs or decide to close them
+owner: Raj
+work_compass_id: guest
+updated: 2026-11-24
+workstreams:
+  - id: guest-guardrails-and-claim-flow
+    name: Guest guardrails + account claim flow
+    what: Seven PRs across UserSvc, offer, api-gateway and ContentModeration; all passed a feature-env run.
+    status: blocked
+    now: 7 PRs in review since October, no movement; UserSvc#739 CI failing
+    next: Chase reviews or close
+    blocker: In review since Oct 23 with no reviewer response
+    blocked_by: [Reviewers]
+    waiting_on: Reviewers, or your call to close
+    since: 2026-10-23
+    work_compass_id: guest-claim
+    repos: [UserSvc, offer, api-gateway, ContentModeration]
+    prs:
+      - {ref: "UserSvc#739", title: "Reject empty email/mobile in user lookups", review: waiting, testing: staging, blocker: CI failing, url: "https://github.com/carousell/UserSvc/pull/739"}
+      - {ref: "UserSvc#740", title: "Guest-create guard helpers (banned number, fail-closed limits)", review: waiting, url: "https://github.com/carousell/UserSvc/pull/740"}
+      - {ref: "UserSvc#741", title: "is_guest label on login_request", review: waiting, testing: staging, url: "https://github.com/carousell/UserSvc/pull/741"}
+      - {ref: "UserSvc#742", title: "Mark legacy email-guest RPCs deprecated", review: waiting, url: "https://github.com/carousell/UserSvc/pull/742"}
+      - {ref: "offer#1048", title: "Seller reply to WhatsApp guest skips guest email", review: waiting, testing: staging, url: "https://github.com/carousell/offer/pull/1048"}
+      - {ref: "api-gateway#3825", title: "Deprecate legacy guest contact-seller", review: waiting, testing: staging, url: "https://github.com/carousell/api-gateway/pull/3825"}
+      - {ref: "ContentModeration#467", title: "Label guest-claim signups and account deactivate/reactivate rows", review: waiting, url: "https://github.com/carousell/ContentModeration/pull/467"}
+    threads:
+      - {label: "Guest WhatsApp flow (claim)", url: "https://carousell.slack.com/archives/C085EB9JKGT/p1793000765424839"}
+      - {label: "Guest backlog ask", url: "https://carousell.slack.com/archives/C03E53N5NNT/p1794972600513449"}
+    updated: 2026-11-24

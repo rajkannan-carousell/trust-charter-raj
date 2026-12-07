@@ -1,0 +1,69 @@
+id: astra-mcp
+name: Astra MCP · AI tools for trust policies
+what: >-
+  An AI-assistant toolset (cs-mcp behind mcp-gateway, via Bifrost) that lets Product and MX leads
+  understand, measure, draft and dry-run Astra trust policies, without ever publishing or disabling one.
+why: Leads self-serve policy questions and drafts; engineers stop being the bottleneck.
+status: moving
+next_move: Scope the image-user link with Pradeep; get cs-proto#3285 and bifrost-client#1064 reviewed
+owner: Raj
+work_compass_id: astra-mcp
+cs_project_docs: [projects/trust/astra-mcp]
+updated: 2026-12-07
+workstreams:
+  - id: mcp-catalog-and-dry-run-tools
+    name: MCP tools · policy catalog, draft and dry-run
+    what: >-
+      The MCP tools themselves: browse the policy/criteria catalog, save a validated draft, dry-run it;
+      leads continue an assistant draft in the Astra UI.
+    status: moving
+    now: >-
+      MCP live with the draft tool. TPE#287 draft open. Dec 5: idea posted to replay past events with Astra
+      decision data (goal 3), nothing built yet.
+    next: Check image-link scope with Pradeep; get cs-proto#3285 reviewed; mark TPE#287 ready; finish bifrost-client#1067
+    waiting_on: Raj
+    work_compass_id: astra-mcp-catalog
+    aliases: [WS-23, WS-24, WS-25, WS-26, WS-27, WS-29]
+    repos: [cs-mcp, TrustPolicyEngine, BifrostGateway, BifrostAuth, bifrost-client, cs-proto]
+    prs:
+      - {ref: "cs-proto#3285", title: "Tag personal data in 4 replies before opening them to MCP", review: waiting, url: "https://github.com/carousell/cs-proto/pull/3285"}
+      - {ref: "TrustPolicyEngine#287", title: "Refuse notes over 255 characters with a clear error", review: draft, url: "https://github.com/carousell/TrustPolicyEngine/pull/287"}
+      - {ref: "bifrost-client#1067", title: "Leads see assistant drafts in Astra and continue one (WS-29)", review: draft, url: "https://github.com/carousell/bifrost-client/pull/1067"}
+      - {ref: "cs-mcp#118", title: "Assistant saves a validated policy as a draft (WS-27)", review: merged, url: "https://github.com/carousell/cs-mcp/pull/118"}
+      - {ref: "TrustPolicyEngine#275", title: "Agents save a policy draft in one transaction (WS-24)", review: merged, testing: prod, url: "https://github.com/carousell/TrustPolicyEngine/pull/275"}
+      - {ref: "TrustPolicyEngine#282", title: "Migration 0059: fast assistant-draft list (fixes prod timeout)", review: merged, url: "https://github.com/carousell/TrustPolicyEngine/pull/282"}
+      - {ref: "BifrostGateway#522", title: "MCP may call allow-listed write routes (WS-26)", review: merged, testing: prod, url: "https://github.com/carousell/BifrostGateway/pull/522"}
+      - {ref: "BifrostAuth#135", title: "Open MCP write only for allow-listed methods (WS-25)", review: merged, testing: prod, url: "https://github.com/carousell/BifrostAuth/pull/135"}
+      - {ref: "cs-proto#3275", title: "Contract for draft policies from Astra MCP (WS-23)", review: merged, url: "https://github.com/carousell/cs-proto/pull/3275"}
+    threads:
+      - {label: "Re-used image: show linked user", url: "https://carousell.slack.com/archives/C6415P6QZ/p1796299201851259"}
+      - {label: "Astra category IDs (Marian)", url: "https://carousell.slack.com/archives/C6415P6QZ/p1796291699905629"}
+      - {label: "Astra + Bifrost MCP live", url: "https://carousell.slack.com/archives/C04CFJS212P/p1795590151139759"}
+      - {label: "Replay with past events (Guardian post)", url: "https://carousell.slack.com/archives/C03E53N5NNT/p1796462004089929"}
+    updated: 2026-12-07
+  - id: bifrost-ui-registry-operators
+    name: Astra UI · registry operators in Bifrost
+    what: >-
+      The Astra policy screens in bifrost-client offer, save and reload TPE registry operators; Tung builds
+      the filters/rules page backend.
+    status: moving
+    now: "Tung's Astra UI backend: TPE#283 merged, TPE#274 + BifrostGateway#521 approved"
+    next: Check the feature-env pages; get bifrost-client#1064 reviewed
+    waiting_on: Raj (check Tung's pages); reviewers (#1064)
+    work_compass_id: astra-mcp-ui
+    repos: [bifrost-client, TrustPolicyEngine, BifrostGateway]
+    prs:
+      - {ref: "bifrost-client#1064", title: "Policy: offer, save and reload TPE registry operators", review: waiting, url: "https://github.com/carousell/bifrost-client/pull/1064"}
+    threads:
+      - {label: "Astra UI requirements (Tung)", url: "https://carousell.slack.com/archives/C03E53N5NNT/p1794543489044679"}
+    updated: 2026-12-01
+  - id: astra-mcp-in-dev-plugin
+    name: Astra MCP · ship in the dev plugin
+    what: Add the Astra/Bifrost MCP to the company dev-plugin defaults so every engineer gets it.
+    status: idle
+    next: Start; week-of-Dec-4 goal
+    waiting_on: Raj
+    work_compass_id: astra-dev-plugin
+    threads:
+      - {label: "Ask: Bifrost MCP in dev-plugin defaults", url: "https://carousell.slack.com/archives/C324FF0N6/p1795596520270429"}
+    updated: 2026-12-04

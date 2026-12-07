@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Trust charter area status",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "what", "status", "updated", "workstreams"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "name": {"type": "string", "maxLength": 60},
+    "what": {"type": "string", "maxLength": 240, "description": "What this area is, in plain words"},
+    "why": {"type": "string", "maxLength": 200},
+    "status": {"$ref": "#/$defs/status"},
+    "next_move": {"type": "string", "maxLength": 160},
+    "owner": {"type": "string"},
+    "work_compass_id": {"type": "string"},
+    "cs_project_docs": {"type": "array", "items": {"type": "string"}},
+    "updated": {"type": "string", "format": "date"},
+    "workstreams": {"type": "array", "items": {"$ref": "#/$defs/workstream"}}
+  },
+  "$defs": {
+    "status": {"enum": ["moving", "blocked", "pending-decision", "done", "idle", "dropped"]},
+    "pr": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "title", "review", "url"],
+      "properties": {
+        "ref": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+#[0-9]+$"},
+        "title": {"type": "string", "maxLength": 90},
+        "review": {"enum": ["draft", "waiting", "changes", "approved", "merged"]},
+        "testing": {"enum": ["not yet", "local", "staging", "prod"]},
+        "blocker": {"type": "string", "maxLength": 120},
+        "url": {"type": "string", "pattern": "^https://github.com/"}
+      }
+    },
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label"],
+      "properties": {
+        "label": {"type": "string", "maxLength": 80},
+        "url": {"type": "string", "pattern": "^https://"},
+        "path": {"type": "string"}
+      }
+    },
+    "workstream": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "what", "status", "next", "updated"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+        "name": {"type": "string", "maxLength": 60},
+        "what": {"type": "string", "maxLength": 240},
+        "status": {"$ref": "#/$defs/status"},
+        "now": {"type": "string", "maxLength": 240},
+        "next": {"type": "string", "maxLength": 200},
+        "blocker": {"type": "string", "maxLength": 200},
+        "blocked_by": {"type": "array", "items": {"type": "string"}},
+        "waiting_on": {"type": "string", "maxLength": 80},
+        "since": {"type": "string", "format": "date"},
+        "aliases": {"type": "array", "items": {"type": "string"}},
+        "work_compass_id": {"type": "string"},
+        "repos": {"type": "array", "items": {"type": "string"}},
+        "decision_refs": {"type": "array", "items": {"type": "string"}},
+        "prs": {"type": "array", "items": {"$ref": "#/$defs/pr"}},
+        "threads": {"type": "array", "items": {"$ref": "#/$defs/link"}},
+        "docs": {"type": "array", "items": {"$ref": "#/$defs/link"}},
+        "updated": {"type": "string", "format": "date"}
+      },
+      "allOf": [
+        {"if": {"properties": {"status": {"const": "blocked"}}}, "then": {"required": ["blocker", "since"], "properties": {"blocker": {"minLength": 1}}}},
+        {"if": {"properties": {"status": {"const": "pending-decision"}}}, "then": {"required": ["waiting_on"], "properties": {"waiting_on": {"minLength": 1}}}}
+      ]
+    }
+  }
+}

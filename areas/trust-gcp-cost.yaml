@@ -1,0 +1,32 @@
+id: trust-gcp-cost
+name: Trust GCP cost reduction
+what: >-
+  Cut Trust services' GCP spend: less logging, lz4 Kafka compression, caching. Tracked on the Trust GCP
+  cost dashboard.
+why: Lower cloud cost with no change for users.
+status: pending-decision
+next_move: Make the JWT rotation and A21/A23 calls, then promote the draft PRs
+owner: Raj
+work_compass_id: cost
+cs_project_docs: [projects/trust/trust-gcp-cost-map]
+updated: 2026-11-24
+workstreams:
+  - id: cost-quick-wins
+    name: Quick wins · logging, lz4, cache
+    what: Five small PRs that stop noisy logs and compress Kafka traffic, tested on a feature env.
+    status: pending-decision
+    now: 5 PRs tested on feature env/staging
+    next: Promote drafts after your calls
+    waiting_on: Raj (JWT rotation and A21/A23 calls)
+    work_compass_id: cost-quickwins
+    repos: [AuthSvc, PolicyEventEnricher, UserAggregatorSvc]
+    prs:
+      - {ref: "AuthSvc#135", title: "Stop logging tokens; Unauthenticated as expected", review: waiting, testing: staging, url: "https://github.com/carousell/AuthSvc/pull/135"}
+      - {ref: "PolicyEventEnricher#229", title: "Configurable Kafka compression (lz4)", review: draft, testing: staging, url: "https://github.com/carousell/PolicyEventEnricher/pull/229"}
+      - {ref: "UserAggregatorSvc#233", title: "Stop logging \"user not found\" on lookups", review: draft, testing: staging, url: "https://github.com/carousell/UserAggregatorSvc/pull/233"}
+    threads:
+      - {label: "Trust GCP cost tracker", url: "https://carousell.slack.com/archives/C03E53N5NNT/p1795442742755469"}
+      - {label: "Trust GCP cost dashboard", url: "https://carousell.slack.com/archives/C03E53N5NNT/p1795160580889859"}
+    docs:
+      - {label: HANDOFF.md, path: /Users/rajkannan/Documents/Carousell/worktrees/cs-project-docs-trust-cost-findings/HANDOFF.md}
+    updated: 2026-11-24
