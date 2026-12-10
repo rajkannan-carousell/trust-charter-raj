@@ -55,7 +55,7 @@ workstreams:
     work_compass_id: astra-mcp-ui
     repos: [bifrost-client, TrustPolicyEngine, BifrostGateway]
     prs:
-      - {ref: "bifrost-client#1064", title: "Policy: offer, save and reload TPE registry operators", review: waiting, url: "https://github.com/carousell/bifrost-client/pull/1064"}
+      - {ref: "bifrost-client#1064", title: "Policy: offer, save and reload TPE registry operators", review: merged, closed_on: 2026-12-09, url: "https://github.com/carousell/bifrost-client/pull/1064"}
     threads:
       - {label: "Astra UI requirements (Tung)", url: "https://carousell.slack.com/archives/C03E53N5NNT/p1794543489044679"}
     updated: 2026-12-01

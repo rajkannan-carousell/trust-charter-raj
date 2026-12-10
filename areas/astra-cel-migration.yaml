@@ -28,10 +28,10 @@ workstreams:
     work_compass_id: astra-cel-tpe
     repos: [TrustPolicyEngine, cs-proto]
     prs:
-      - {ref: "TrustPolicyEngine#273", title: "Registry operators + CEL by default at publish (replaces #267)", review: waiting, url: "https://github.com/carousell/TrustPolicyEngine/pull/273"}
-      - {ref: "TrustPolicyEngine#279", title: "Policy save path: errors, not panics (replaces #277)", review: waiting, url: "https://github.com/carousell/TrustPolicyEngine/pull/279"}
-      - {ref: "TrustPolicyEngine#280", title: "Publish: CEL by default on PEE and PEC, legacy as shadow", review: waiting, url: "https://github.com/carousell/TrustPolicyEngine/pull/280"}
-      - {ref: "TrustPolicyEngine#288", title: "Refuse a policy whose group belongs to another event", review: waiting, url: "https://github.com/carousell/TrustPolicyEngine/pull/288"}
+      - {ref: "TrustPolicyEngine#273", title: "Registry operators + CEL by default at publish (replaces #267)", review: merged, closed_on: 2026-12-07, url: "https://github.com/carousell/TrustPolicyEngine/pull/273"}
+      - {ref: "TrustPolicyEngine#279", title: "Policy save path: errors, not panics (replaces #277)", review: merged, closed_on: 2026-12-07, url: "https://github.com/carousell/TrustPolicyEngine/pull/279"}
+      - {ref: "TrustPolicyEngine#280", title: "Publish: CEL by default on PEE and PEC, legacy as shadow", review: merged, closed_on: 2026-12-07, url: "https://github.com/carousell/TrustPolicyEngine/pull/280"}
+      - {ref: "TrustPolicyEngine#288", title: "Refuse a policy whose group belongs to another event", review: merged, closed_on: 2026-12-07, url: "https://github.com/carousell/TrustPolicyEngine/pull/288"}
       - {ref: "TrustPolicyEngine#278", title: "CreateCriterion: criteria from event proto, no migrations", review: draft, url: "https://github.com/carousell/TrustPolicyEngine/pull/278"}
       - {ref: "cs-proto#3300", title: "CreateCriterion RPC contract", review: waiting, url: "https://github.com/carousell/cs-proto/pull/3300"}
       - {ref: "TrustPolicyEngine#270", title: "Save check: refuse filters the CEL compiler can't compile", review: merged, closed_on: 2026-11-24, url: "https://github.com/carousell/TrustPolicyEngine/pull/270"}

@@ -30,7 +30,7 @@ workstreams:
       - {ref: "bifrost-client#1022", title: "Lodestar evidence: feedback fixes for Links, Hit KW", review: approved, url: "https://github.com/carousell/bifrost-client/pull/1022"}
       - {ref: "bifrost-client#1023", title: "Lodestar evidence: untick Hit ORA accounts", review: approved, url: "https://github.com/carousell/bifrost-client/pull/1023"}
       - {ref: "bifrost-client#1024", title: "Lodestar evidence: system messages as chips", review: approved, url: "https://github.com/carousell/bifrost-client/pull/1024"}
-      - {ref: "bifrost-client#1032", title: "Lodestar evidence: search chat selection in listings", review: waiting, blocker: CI failing, url: "https://github.com/carousell/bifrost-client/pull/1032"}
+      - {ref: "bifrost-client#1032", title: "Lodestar evidence: search chat selection in listings", review: merged, blocker: CI failing, closed_on: 2026-12-09, url: "https://github.com/carousell/bifrost-client/pull/1032"}
       - {ref: "bifrost-client#851", title: "Evidence Canvas: moderation review sub-module", review: waiting, url: "https://github.com/carousell/bifrost-client/pull/851"}
       - {ref: "bifrost-client#863", title: "Evidence Canvas: UX improvements and bug fixes", review: waiting, url: "https://github.com/carousell/bifrost-client/pull/863"}
     threads:
