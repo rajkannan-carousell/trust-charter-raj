@@ -1,6 +1,6 @@
 generated_by: scripts/build_index.py; do not edit by hand
-generated_on: '2026-12-10'
-last_synced: 2026-12-10T14:58
+generated_on: '2026-12-11'
+last_synced: 2026-12-11T00:01
 read_next: areas/<area id>.yaml for full detail; bets/<id>.yaml for KPIs; SCOPE.md for what lives where
 signals: on-track = all moving; at-risk = blocked <=14d, waits on a decision (>7d) or a blocked dependency, or no
   update >14d; off-track = blocked >14d
@@ -24,7 +24,7 @@ areas:
     signal: off-track
     moving: 1
     blocked: 1
-    longest_block_days: 15
+    longest_block_days: 16
   next_move: 'Get Pradeep and Harsh to review TPE #273, #279, #280, #288'
   workstreams:
   - id: tpe-cel-compile-and-registry-operators
@@ -56,8 +56,8 @@ areas:
     blocked: 1
     stale: 1
     open_decisions: 1
-    oldest_decision_days: 16
-    longest_block_days: 48
+    oldest_decision_days: 17
+    longest_block_days: 49
   next_move: Chase reviews on the guest PRs or decide to close them
   workstreams:
   - id: guest-guardrails-and-claim-flow
@@ -80,8 +80,8 @@ areas:
     blocked: 2
     stale: 3
     open_decisions: 1
-    oldest_decision_days: 16
-    longest_block_days: 42
+    oldest_decision_days: 17
+    longest_block_days: 43
   next_move: Fix the daily report run, merge the 4 approved Evidence Canvas PRs
   workstreams:
   - id: evidence-canvas-fixes
@@ -132,7 +132,7 @@ areas:
   health:
     signal: off-track
     blocked: 1
-    longest_block_days: 28
+    longest_block_days: 29
   next_move: Get PEC#203 reviewed; decide on option B (#204)
   workstreams:
   - id: signal-planner-p4-4
@@ -153,7 +153,7 @@ areas:
     moving: 1
     stale: 1
     open_decisions: 1
-    oldest_decision_days: 16
+    oldest_decision_days: 17
   next_move: Decide OpenViking scope (or drop it) by 2026-12-18; start the Ops agent
   workstreams:
   - id: openviking-memory-trial
@@ -186,7 +186,7 @@ areas:
     signal: at-risk
     moving: 2
     open_decisions: 1
-    oldest_decision_days: 15
+    oldest_decision_days: 16
   next_move: Scope the image-user link with Pradeep; get cs-proto#3285 and bifrost-client#1064 reviewed
   workstreams:
   - id: bifrost-ui-registry-operators
@@ -221,7 +221,7 @@ areas:
     moving: 1
     stale: 1
     open_decisions: 3
-    oldest_decision_days: 13
+    oldest_decision_days: 14
   next_move: Reply to Raffie on the ATO trigger; back or change the gender_v2 plan
   workstreams:
   - id: tfa-method-and-ato-trigger
@@ -249,7 +249,7 @@ areas:
     signal: at-risk
     stale: 1
     open_decisions: 2
-    oldest_decision_days: 16
+    oldest_decision_days: 17
   next_move: Make the JWT rotation and A21/A23 calls, then promote the draft PRs
   workstreams:
   - id: cost-quick-wins
@@ -268,7 +268,7 @@ areas:
   health:
     signal: at-risk
     open_decisions: 3
-    oldest_decision_days: 16
+    oldest_decision_days: 17
   next_move: Pick soft-wall phase 1 scope; tell Tung which flows the v5 ID change hits
   workstreams:
   - id: soft-wall-phase-2-design
