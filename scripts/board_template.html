@@ -57,7 +57,7 @@ footer{color:var(--mute);font-size:13px}
 @media(prefers-reduced-motion:no-preference){details[open] .stops{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(-4px)}}}
 </style></head><body>
 <header class="band"><div class="wrap">
-  <div class="kick">Trust charter · generated <span id="gen"></span></div>
+  <div class="kick">Trust charter · PR facts synced <span id="gen"></span> · people-judged status as of each workstream's updated date</div>
   <h1 id="finding">Loading the board…</h1>
   <p id="lede"></p>
   <div class="figs" id="figs"></div>
@@ -155,7 +155,7 @@ function render() {
       `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="d">${esc(r[2])}</td></tr>`).join("")}</tbody></table>`
     : `<p class="empty">No sessions logged yet. Each session end adds one line per person.</p>`;
 }
-document.getElementById("gen").textContent = IDX.generated_on;
+document.getElementById("gen").textContent = (IDX.last_synced || IDX.generated_on).replace("T", " ");
 document.getElementById("sig").textContent = IDX.signals + ".";
 sel.addEventListener("change", () => { try { localStorage.setItem("charter-owner", sel.value); } catch (e) {} render(); });
 render();

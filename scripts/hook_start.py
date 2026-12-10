@@ -39,6 +39,14 @@ def main():
     for e in activity(days=7):
         if e["who"] != mine and e.get("repo", "").lower() == repo:
             others[e["who"]] = e  # latest wins (files are in time order)
+    import datetime as dt
+    try:
+        ls = yaml.safe_load((ROOT / "INDEX.yaml").read_text()).get("last_synced", "")
+        hrs = (dt.datetime.now() - dt.datetime.fromisoformat(ls)).total_seconds() / 3600
+        if hrs > 48:
+            print(f"! trust-charter PR facts last synced {ls} ({int(hrs // 24)} days ago): auto-sync may be down.")
+    except Exception:
+        pass
     if hits:
         print(f"trust-charter: workstreams using repo '{repo}' (detail: {ROOT}/areas/<area>.yaml)")
         print("\n".join(hits[:5]))

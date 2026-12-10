@@ -1,5 +1,6 @@
 generated_by: scripts/build_index.py; do not edit by hand
-generated_on: '2026-12-07'
+generated_on: '2026-12-10'
+last_synced: ''
 read_next: areas/<area id>.yaml for full detail; bets/<id>.yaml for KPIs; SCOPE.md for what lives where
 signals: on-track = all moving; at-risk = blocked <=14d, waits on a decision (>7d) or a blocked dependency, or no
   update >14d; off-track = blocked >14d
@@ -15,6 +16,37 @@ areas_without_bet:
 - trust-gcp-cost
 - web-fingerprint-bot-defense
 areas:
+- id: astra-cel-migration
+  name: Astra policy engine · CEL migration
+  owner: rajkannan-carousell
+  status: blocked
+  health:
+    signal: off-track
+    moving: 1
+    blocked: 1
+    longest_block_days: 15
+  next_move: 'Get Pradeep and Harsh to review TPE #273, #279, #280, #288'
+  workstreams:
+  - id: tpe-cel-compile-and-registry-operators
+    name: TPE · compile CEL at publish + registry operators
+    owner: rajkannan-carousell
+    status: blocked
+    health: red
+    blocker: 'No reviews on TPE #273, #279, #280, #288; Harsh''s OK on TPE prod config'
+    waiting_on: Pradeep, Harsh
+    blocks:
+    - astra-cel-migration/pec-cel-default
+    open_prs: 6
+    updated: '2026-12-07'
+  - id: pec-cel-default
+    name: PEC · CEL as the default evaluator
+    owner: rajkannan-carousell
+    status: moving
+    health: amber
+    waiting_on: Pradeep, Harsh (review on TPE#280)
+    depends_on:
+    - astra-cel-migration/tpe-cel-compile-and-registry-operators
+    updated: '2026-11-27'
 - id: guest-accounts-whatsapp
   name: Guest accounts · WhatsApp chat without signup
   owner: rajkannan-carousell
@@ -22,9 +54,10 @@ areas:
   health:
     signal: off-track
     blocked: 1
+    stale: 1
     open_decisions: 1
-    oldest_decision_days: 13
-    longest_block_days: 45
+    oldest_decision_days: 16
+    longest_block_days: 48
   next_move: Chase reviews on the guest PRs or decide to close them
   workstreams:
   - id: guest-guardrails-and-claim-flow
@@ -45,9 +78,10 @@ areas:
     signal: off-track
     moving: 2
     blocked: 2
+    stale: 3
     open_decisions: 1
-    oldest_decision_days: 13
-    longest_block_days: 39
+    oldest_decision_days: 16
+    longest_block_days: 42
   next_move: Fix the daily report run, merge the 4 approved Evidence Canvas PRs
   workstreams:
   - id: evidence-canvas-fixes
@@ -72,14 +106,14 @@ areas:
     name: LLM output parsing · accept shapes models emit
     owner: rajkannan-carousell
     status: moving
-    health: green
+    health: amber
     waiting_on: Raj (OK to open the PR)
     updated: '2026-11-24'
   - id: pinot-broker-polling
     name: Chat history · poll Pinot brokers
     owner: rajkannan-carousell
     status: moving
-    health: green
+    health: amber
     waiting_on: Reviewers
     open_prs: 1
     updated: '2026-11-24'
@@ -98,7 +132,7 @@ areas:
   health:
     signal: off-track
     blocked: 1
-    longest_block_days: 25
+    longest_block_days: 28
   next_move: Get PEC#203 reviewed; decide on option B (#204)
   workstreams:
   - id: signal-planner-p4-4
@@ -117,8 +151,9 @@ areas:
   health:
     signal: at-risk
     moving: 1
+    stale: 1
     open_decisions: 1
-    oldest_decision_days: 13
+    oldest_decision_days: 16
   next_move: Decide OpenViking scope (or drop it) by 2026-12-18; start the Ops agent
   workstreams:
   - id: openviking-memory-trial
@@ -143,37 +178,6 @@ areas:
     health: grey
     waiting_on: Raj
     updated: '2026-12-04'
-- id: astra-cel-migration
-  name: Astra policy engine · CEL migration
-  owner: rajkannan-carousell
-  status: blocked
-  health:
-    signal: at-risk
-    moving: 1
-    blocked: 1
-    longest_block_days: 12
-  next_move: 'Get Pradeep and Harsh to review TPE #273, #279, #280, #288'
-  workstreams:
-  - id: tpe-cel-compile-and-registry-operators
-    name: TPE · compile CEL at publish + registry operators
-    owner: rajkannan-carousell
-    status: blocked
-    health: amber
-    blocker: 'No reviews on TPE #273, #279, #280, #288; Harsh''s OK on TPE prod config'
-    waiting_on: Pradeep, Harsh
-    blocks:
-    - astra-cel-migration/pec-cel-default
-    open_prs: 6
-    updated: '2026-12-07'
-  - id: pec-cel-default
-    name: PEC · CEL as the default evaluator
-    owner: rajkannan-carousell
-    status: moving
-    health: amber
-    waiting_on: Pradeep, Harsh (review on TPE#280)
-    depends_on:
-    - astra-cel-migration/tpe-cel-compile-and-registry-operators
-    updated: '2026-11-27'
 - id: astra-mcp
   name: Astra MCP · AI tools for trust policies
   owner: rajkannan-carousell
@@ -182,7 +186,7 @@ areas:
     signal: at-risk
     moving: 2
     open_decisions: 1
-    oldest_decision_days: 12
+    oldest_decision_days: 15
   next_move: Scope the image-user link with Pradeep; get cs-proto#3285 and bifrost-client#1064 reviewed
   workstreams:
   - id: bifrost-ui-registry-operators
@@ -216,8 +220,9 @@ areas:
   health:
     signal: at-risk
     moving: 1
+    stale: 1
     open_decisions: 3
-    oldest_decision_days: 10
+    oldest_decision_days: 13
   next_move: Reply to Raffie on the ATO trigger; back or change the gender_v2 plan
   workstreams:
   - id: tfa-method-and-ato-trigger
@@ -233,7 +238,7 @@ areas:
     name: KYC · Singpass verification
     owner: rajkannan-carousell
     status: moving
-    health: green
+    health: amber
     waiting_on: Reviewers
     open_prs: 4
     updated: '2026-11-24'
@@ -243,8 +248,9 @@ areas:
   status: pending-decision
   health:
     signal: at-risk
+    stale: 1
     open_decisions: 2
-    oldest_decision_days: 13
+    oldest_decision_days: 16
   next_move: Make the JWT rotation and A21/A23 calls, then promote the draft PRs
   workstreams:
   - id: cost-quick-wins
@@ -263,7 +269,7 @@ areas:
   health:
     signal: at-risk
     open_decisions: 3
-    oldest_decision_days: 13
+    oldest_decision_days: 16
   next_move: Pick soft-wall phase 1 scope; tell Tung which flows the v5 ID change hits
   workstreams:
   - id: soft-wall-phase-2-design

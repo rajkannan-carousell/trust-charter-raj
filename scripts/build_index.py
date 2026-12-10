@@ -147,9 +147,12 @@ def main():
         a = active.setdefault(e["repo"], {})
         a[e["who"]] = max(a.get(e["who"], ""), e["at"][:10])
 
+    prev = yaml.safe_load((ROOT / "INDEX.yaml").read_text()) if (ROOT / "INDEX.yaml").exists() else {}
+    synced = dt.datetime.now().isoformat(timespec="minutes") if "--stamp" in sys.argv else (prev or {}).get("last_synced", "")
     index = {
         "generated_by": "scripts/build_index.py; do not edit by hand",
         "generated_on": TODAY.isoformat(),
+        "last_synced": synced,  # set only by auto_sync.py: when PR facts were last refreshed from GitHub
         "read_next": "areas/<area id>.yaml for full detail; bets/<id>.yaml for KPIs; SCOPE.md for what lives where",
         "signals": "on-track = all moving; at-risk = blocked <=14d, waits on a decision (>7d) or a blocked dependency, "
                    "or no update >14d; off-track = blocked >14d",
