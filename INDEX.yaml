@@ -1,6 +1,6 @@
 generated_by: scripts/build_index.py; do not edit by hand
 generated_on: '2026-12-11'
-last_synced: 2026-12-11T00:01
+last_synced: 2026-12-11T12:04
 read_next: areas/<area id>.yaml for full detail; bets/<id>.yaml for KPIs; SCOPE.md for what lives where
 signals: on-track = all moving; at-risk = blocked <=14d, waits on a decision (>7d) or a blocked dependency, or no
   update >14d; off-track = blocked >14d
@@ -282,4 +282,4 @@ areas:
     updated: '2026-12-04'
 active_last_14d:
   cs-project-docs:
-    rajkannan-carousell: '2026-12-07'
+    rajkannan-carousell: '2026-12-11'
