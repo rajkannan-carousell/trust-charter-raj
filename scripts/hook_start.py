@@ -4,10 +4,14 @@ import json
 import pathlib
 import sys
 
-import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from charter import ROOT, activity, areas, me, repo_name  # noqa: E402
+try:
+    import yaml
+    from charter import ROOT, activity, areas, me, repo_name  # noqa: E402
+except ImportError as e:  # wrong python (no PyYAML): say so, never fail the session
+    print(f"trust-charter start hook skipped: {e}; hook must run python3.12", file=sys.stderr)
+    sys.exit(0)
 
 
 def main():

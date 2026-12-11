@@ -11,7 +11,11 @@ import subprocess
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from charter import ROOT, me, repo_name  # noqa: E402
+try:
+    from charter import ROOT, me, repo_name  # noqa: E402
+except ImportError as e:  # wrong python (no PyYAML): never fail the session
+    print(f"trust-charter end hook skipped: {e}", file=sys.stderr)
+    sys.exit(0)
 
 PR_URL = re.compile(r"https://github\.com/[\w.-]+/([\w.-]+)/pull/(\d+)")
 PR_ARG = re.compile(r"gh pr (?:review|diff|view|checkout)\s+(\d+|https://\S+)(?:.*?(?:-R|--repo)\s+[\w.-]+/([\w.-]+))?")
